@@ -7,7 +7,7 @@
 <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
     <div>
         <div class="flex items-center gap-3">
-            <a href="{{ route('admin.exam-sessions.index') }}" class="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-all shadow-sm shrink-0">
+            <a href="{{ route('admin.exam-sessions.index') }}" class="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:text-[#1B4D3E] hover:bg-[#EDF2EE] transition-all shadow-sm shrink-0">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4.5 h-4.5" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
                     <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                     <path d="M5 12l14 0"></path>
@@ -25,7 +25,7 @@
             <div class="w-1 h-1 rounded-full bg-slate-300"></div>
             <div class="flex items-center gap-1.5">
                 <span>Token:</span>
-                <span class="text-orange-600 bg-orange-50 px-2 py-0.5 rounded-lg font-bold select-all tracking-wider">{{ $examSession->token }}</span>
+                <span class="text-[#1B4D3E] bg-[#EDF2EE] px-2 py-0.5 rounded-lg font-bold select-all tracking-wider">{{ $examSession->token }}</span>
             </div>
             <div class="w-1 h-1 rounded-full bg-slate-300"></div>
             <div class="flex items-center gap-1.5">
@@ -78,17 +78,17 @@
 }" class="space-y-6">
     <div class="flex items-center gap-1.5 p-1 bg-white border border-slate-100 rounded-2xl w-fit shadow-xs">
         <button @click="activeTab = 'monitor'" 
-                :class="activeTab === 'monitor' ? 'bg-orange-500 text-white shadow-sm' : 'text-slate-655 hover:bg-slate-50'"
+                :class="activeTab === 'monitor' ? 'bg-[#1B4D3E] text-white shadow-sm' : 'text-slate-655 hover:bg-slate-50'"
                 class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all">
             Live Monitoring
         </button>
         <button @click="activeTab = 'analytics'" 
-                :class="activeTab === 'analytics' ? 'bg-orange-500 text-white shadow-sm' : 'text-slate-655 hover:bg-slate-50'"
+                :class="activeTab === 'analytics' ? 'bg-[#1B4D3E] text-white shadow-sm' : 'text-slate-655 hover:bg-slate-50'"
                 class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all">
             Analisis & Statistik
         </button>
         <button @click="activeTab = 'matrix'" 
-                :class="activeTab === 'matrix' ? 'bg-orange-500 text-white shadow-sm' : 'text-slate-655 hover:bg-slate-50'"
+                :class="activeTab === 'matrix' ? 'bg-[#1B4D3E] text-white shadow-sm' : 'text-slate-655 hover:bg-slate-50'"
                 class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all">
             Matriks Hasil Soal
         </button>

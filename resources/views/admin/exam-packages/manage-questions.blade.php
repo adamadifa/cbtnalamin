@@ -6,7 +6,7 @@
 <!-- Page Header -->
 <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4" x-data="questionManager()">
     <div>
-        <a href="{{ route('admin.exam-packages.edit', $examPackage) }}" class="inline-flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-blue-600 mb-2.5 transition-colors">
+        <a href="{{ route('admin.exam-packages.edit', $examPackage) }}" class="inline-flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-[#1B4D3E] mb-2.5 transition-colors">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
                 <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
                 <path d="M5 12l14 0"></path>
@@ -20,10 +20,10 @@
     </div>
     
     <div class="flex items-center gap-4 text-xs text-slate-400 self-start sm:self-center">
-        <div class="px-4 py-2 bg-orange-50/50 border border-orange-100 rounded-xl flex items-center gap-3">
-            <span class="text-[10px] font-bold text-orange-600 uppercase tracking-wider">Terpilih: <span x-text="selectedCount()"></span> / {{ $examSubtest->total_questions }}</span>
-            <div class="w-20 h-1.5 bg-orange-100 rounded-full overflow-hidden shrink-0">
-                <div class="h-full bg-orange-500 transition-all duration-500" :style="`width: ${Math.min((selectedCount() / {{ $examSubtest->total_questions }}) * 100, 100)}%`"></div>
+        <div class="px-4 py-2 bg-[#EDF2EE]/50 border border-[#D7E2DA] rounded-xl flex items-center gap-3">
+            <span class="text-[10px] font-bold text-[#1B4D3E] uppercase tracking-wider">Terpilih: <span x-text="selectedCount()"></span> / {{ $examSubtest->total_questions }}</span>
+            <div class="w-20 h-1.5 bg-[#EDF2EE] rounded-full overflow-hidden shrink-0">
+                <div class="h-full bg-[#1B4D3E] transition-all duration-500" :style="`width: ${Math.min((selectedCount() / {{ $examSubtest->total_questions }}) * 100, 100)}%`"></div>
             </div>
         </div>
     </div>
@@ -40,7 +40,7 @@
                     <i class="ti ti-search text-base"></i>
                 </div>
                 <input type="text" x-model="search" 
-                    class="block w-full pl-10 pr-4 py-2 bg-slate-50 border-none rounded-xl text-slate-800 placeholder-slate-400 focus:bg-white focus:ring-2 focus:ring-orange-100 text-xs transition-all focus:outline-none" 
+                    class="block w-full pl-10 pr-4 py-2 bg-slate-50 border-none rounded-xl text-slate-800 placeholder-slate-400 focus:bg-white focus:ring-2 focus:ring-[#1B4D3E]/15 text-xs transition-all focus:outline-none" 
                     placeholder="Cari konten soal...">
             </div>
             
@@ -52,7 +52,7 @@
         <!-- Questions Table Card -->
         <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
             <!-- Card Header (Unified Orange Bar) -->
-            <div class="bg-orange-500 text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="bg-[#1B4D3E] text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-center gap-2.5">
                     <div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center">
                         <i class="ti ti-clipboard-list text-lg text-white"></i>
@@ -68,9 +68,9 @@
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="bg-orange-500 text-white select-none">
+                        <tr class="bg-[#1B4D3E] text-white select-none">
                             <th class="px-6 py-3.5 w-12 text-center text-white">
-                                <input type="checkbox" @change="toggleAll($event)" class="w-4.5 h-4.5 text-orange-500 border-white/25 rounded-md focus:ring-0 focus:outline-none cursor-pointer bg-white/15">
+                                <input type="checkbox" @change="toggleAll($event)" class="w-4.5 h-4.5 text-[#1B4D3E] border-white/25 rounded-md focus:ring-0 focus:outline-none cursor-pointer bg-white/15">
                             </th>
                             <th class="px-6 py-3.5 w-20 text-xs font-bold uppercase tracking-wider text-white">ID</th>
                             <th class="px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white">Konten Soal</th>
@@ -84,7 +84,7 @@
                             <td class="px-6 py-4 text-center">
                                 <input type="checkbox" name="question_ids[]" value="{{ $question->id }}" 
                                        x-model="selectedQuestions"
-                                       class="w-4.5 h-4.5 text-orange-500 border-slate-200 rounded-md focus:ring-4 focus:ring-orange-100 cursor-pointer">
+                                       class="w-4.5 h-4.5 text-[#1B4D3E] border-slate-200 rounded-md focus:ring-4 focus:ring-[#1B4D3E]/15 cursor-pointer">
                             </td>
                             <td class="px-6 py-4 text-xs font-bold text-slate-400">#{{ $question->id }}</td>
                             <td class="px-6 py-4 max-w-xl">
@@ -105,7 +105,7 @@
                         <tr>
                             <td colspan="5" class="px-6 py-16 text-center">
                                 <div class="flex flex-col items-center gap-2">
-                                    <div class="p-4 bg-orange-50 text-orange-400 rounded-2xl">
+                                    <div class="p-4 bg-[#EDF2EE] text-[#B5945B] rounded-2xl">
                                         <i class="ti ti-inbox-off text-3xl"></i>
                                     </div>
                                     <p class="text-slate-400 font-bold text-xs">Tidak ada bank soal yang tersedia untuk materi uji ini.</p>
@@ -123,12 +123,12 @@
                     <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Minimal Soal Subtest: {{ $examSubtest->total_questions }}</p>
                     <template x-if="selectedCount() < {{ $examSubtest->total_questions }}">
                         <span class="px-2.5 py-1 bg-amber-50 text-amber-700 rounded-xl text-[9px] font-black uppercase tracking-wider border border-amber-100 flex items-center gap-1">
-                            ⚠️ Pilihan masih kurang
+                            âš ï¸ Pilihan masih kurang
                         </span>
                     </template>
                 </div>
                 
-                <button type="submit" class="w-full sm:w-auto px-8 py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-2xl text-xs font-bold uppercase tracking-wider shadow-lg shadow-orange-500/20 active:scale-95 transition-all flex items-center justify-center gap-2">
+                <button type="submit" class="w-full sm:w-auto px-8 py-3 bg-[#1B4D3E] hover:bg-[#143B2F] text-white rounded-2xl text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#1B4D3E]/15 active:scale-95 transition-all flex items-center justify-center gap-2">
                     <i class="ti ti-device-floppy text-base"></i>
                     Simpan Pilihan Soal
                 </button>

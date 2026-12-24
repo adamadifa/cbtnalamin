@@ -17,7 +17,7 @@
                 <p class="text-xs text-slate-450 mt-1 max-w-xs leading-relaxed">Belum ada soal tryout yang ditambahkan pada
                     subtest yang telah diselesaikan.</p>
                 <a href="{{ route('student.exam.results', $examResult) }}"
-                    class="mt-6 px-4 py-2 bg-indigo-650 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold uppercase tracking-wider shadow-sm">Kembali</a>
+                    class="mt-6 px-4 py-2 bg-[#1B4D3E] hover:bg-[#143B2F] text-white rounded-lg text-xs font-bold uppercase tracking-wider shadow-sm">Kembali</a>
             </div>
         </template>
 
@@ -27,7 +27,7 @@
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
                     <div class="flex items-center justify-between gap-3">
                         <span
-                            class="text-[9px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded tracking-wide uppercase border border-indigo-100"
+                            class="text-[9px] font-bold text-[#1B4D3E] bg-[#EDF2EE] px-2.5 py-0.5 rounded tracking-wide uppercase border border-[#D7E2DA]"
                             x-text="currentQuestion ? currentQuestion.subtest_title : ''"></span>
                         <span class="text-[10px] font-bold text-slate-400 uppercase">Soal #<span
                                 x-text="currentIndex + 1"></span> dari <span x-text="allQuestions.length"></span></span>
@@ -58,7 +58,7 @@
                                             class="px-2 py-0.5 bg-emerald-600 text-white text-[8px] font-bold uppercase rounded-md shadow-xs">Kunci</span>
                                         <span x-show="userChoiceId == option.id"
                                             class="px-2 py-0.5 text-white text-[8px] font-bold uppercase rounded-md shadow-xs"
-                                            :class="option.is_correct ? 'bg-indigo-600' : 'bg-rose-600'">Anda</span>
+                                            :class="option.is_correct ? 'bg-[#1B4D3E]' : 'bg-rose-600'">Anda</span>
                                     </div>
 
                                     <div class="w-7 h-7 rounded-lg flex items-center justify-center mr-3 shrink-0 text-xs font-extrabold"
@@ -106,7 +106,7 @@
                                         </template>
                                         <template x-if="selectedOptionIds.map(Number).includes(option.id)">
                                             <span class="px-2 py-0.5 text-white text-[8px] font-extrabold uppercase rounded"
-                                                :class="option.is_correct ? 'bg-indigo-655' : 'bg-rose-600'">Anda</span>
+                                                :class="option.is_correct ? 'bg-[#1B4D3E]' : 'bg-rose-600'">Anda</span>
                                         </template>
                                     </div>
                                 </div>
@@ -136,7 +136,7 @@
 
                                             <span class="text-slate-400 font-semibold uppercase ml-2">Kunci:</span>
                                             <div
-                                                class="px-2 py-0.5 bg-indigo-50 text-indigo-700 border border-indigo-100 rounded">
+                                                class="px-2 py-0.5 bg-[#EDF2EE] text-[#1B4D3E] border border-[#D7E2DA] rounded">
                                                 <span x-html="option.content"></span>
                                             </div>
                                         </div>
@@ -165,7 +165,7 @@
                                             <span x-show="!matchingAnswers[option.id]" class="text-slate-400 italic font-medium">Tidak Terisi</span>
 
                                             <span class="text-slate-450 font-semibold uppercase ml-2">Kunci:</span>
-                                            <div class="px-2 py-0.5 bg-indigo-50 text-indigo-750 border border-indigo-100 rounded">
+                                            <div class="px-2 py-0.5 bg-[#EDF2EE] text-[#143B2F] border border-[#D7E2DA] rounded">
                                                 <span x-text="option.is_correct ? 'Benar' : 'Salah'"></span>
                                             </div>
                                             
@@ -223,13 +223,13 @@
                 {{-- Explanation Box --}}
                 <div class="p-5 bg-slate-900 rounded-xl text-white space-y-3 shadow-md" x-show="currentQuestion">
                     <div class="flex items-center gap-2">
-                        <div class="w-6 h-6 bg-indigo-650 rounded-lg flex items-center justify-center shrink-0">
+                        <div class="w-6 h-6 bg-[#1B4D3E] rounded-lg flex items-center justify-center shrink-0">
                             <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
                                     d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                             </svg>
                         </div>
-                        <h4 class="text-[10px] font-bold uppercase tracking-wider text-indigo-305">Pembahasan</h4>
+                        <h4 class="text-[10px] font-bold uppercase tracking-wider text-[#C8DBD2]">Pembahasan</h4>
                     </div>
                     <div class="prose prose-invert prose-sm max-w-none text-slate-300 text-[11px] font-semibold leading-relaxed"
                         x-show="currentQuestion && currentQuestion.explanation"
@@ -248,14 +248,14 @@
                 Sebelumnya
             </button>
             <button @click="showQuestionsDrawer = true"
-                class="px-4 py-2.5 bg-indigo-50 border border-indigo-150 text-indigo-650 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center shadow-xs">
+                class="px-4 py-2.5 bg-[#EDF2EE] border border-[#D7E2DA] text-[#1B4D3E] rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center shadow-xs">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16">
                     </path>
                 </svg>
             </button>
             <button @click="nextQuestion()" :disabled="currentIndex === allQuestions.length - 1"
-                class="flex-1 py-2.5 bg-indigo-600 text-white text-xs font-bold uppercase tracking-wider rounded-lg enabled:active:bg-indigo-750 disabled:opacity-40 shadow-xs">
+                class="flex-1 py-2.5 bg-[#1B4D3E] text-white text-xs font-bold uppercase tracking-wider rounded-lg enabled:active:bg-[#133429] disabled:opacity-40 shadow-xs">
                 Selanjutnya
             </button>
         </div>
@@ -271,7 +271,7 @@
                 class="fixed bottom-0 inset-x-0 bg-white rounded-t-2xl border-t border-slate-200 max-h-[75vh] flex flex-col z-10 overflow-hidden transform transition-all duration-300">
                 <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
                     <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 text-[#1B4D3E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
                                 d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
@@ -425,7 +425,7 @@
                             }
                         }
 
-                        if (isCurrent) return 'bg-indigo-600 text-white border-indigo-600 ring-2 ring-indigo-50';
+                        if (isCurrent) return 'bg-[#1B4D3E] text-white border-[#1B4D3E] ring-2 ring-[#1B4D3E]/15';
                         if (!isAnswered) return 'bg-white text-slate-400 border-slate-200';
                         if (isCorrect) return 'bg-emerald-50 text-emerald-700 border-emerald-200';
                         return 'bg-rose-50 text-rose-700 border-rose-200';

@@ -45,12 +45,12 @@
                     <i class="ti ti-search text-base"></i>
                 </div>
                 <input type="text" name="search" id="search" value="{{ request('search') }}" 
-                    class="block w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200/80 rounded-xl text-slate-800 placeholder-slate-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-100/50 text-xs transition-all focus:outline-none shadow-2xs" 
+                    class="block w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200/80 rounded-xl text-slate-800 placeholder-slate-400 focus:border-[#1B4D3E] focus:ring-2 focus:ring-[#1B4D3E]/15 text-xs transition-all focus:outline-none shadow-2xs" 
                     placeholder="Cari nama sesi atau token...">
             </div>
 
             <div class="flex items-center gap-2.5 w-full md:w-auto shrink-0">
-                <select name="status" onchange="this.form.submit()" class="py-2.5 pl-3 pr-8 bg-white border border-slate-200/80 rounded-xl text-slate-700 focus:border-orange-500 focus:ring-2 focus:ring-orange-100/50 text-xs transition-all shadow-2xs">
+                <select name="status" onchange="this.form.submit()" class="py-2.5 pl-3 pr-8 bg-white border border-slate-200/80 rounded-xl text-slate-700 focus:border-[#1B4D3E] focus:ring-2 focus:ring-[#1B4D3E]/15 text-xs transition-all shadow-2xs">
                     <option value="">Semua Status</option>
                     <option value="scheduled" @selected(request('status') == 'scheduled')>Mendatang</option>
                     <option value="active" @selected(request('status') == 'active')>Aktif</option>
@@ -73,14 +73,14 @@
     <!-- Exam Sessions Container -->
     <div class="space-y-2.5">
         <!-- Top Action & Selection Bar -->
-        <div class="bg-orange-500 text-white px-5 py-3.5 rounded-2xl shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="bg-[#1B4D3E] text-white px-5 py-3.5 rounded-2xl shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <!-- Select All Checkbox -->
                 <label class="flex items-center gap-2.5 cursor-pointer select-none">
                     <input type="checkbox" 
                            @change="toggleSelectAll()" 
                            :checked="allSelected" 
-                           class="w-4 h-4 rounded border-white/40 text-orange-600 focus:ring-0 focus:ring-offset-0 bg-white/20 checked:bg-white checked:border-white transition-all cursor-pointer">
+                           class="w-4 h-4 rounded border-white/40 text-[#1B4D3E] focus:ring-0 focus:ring-offset-0 bg-white/20 checked:bg-white checked:border-white transition-all cursor-pointer">
                     <span class="text-xs font-bold tracking-wide">Pilih Semua</span>
                 </label>
                 <span class="text-white/40">|</span>
@@ -103,7 +103,7 @@
                     <span>Hapus (<span x-text="selectedSessions.length"></span>)</span>
                 </button>
 
-                <a href="{{ route('admin.exam-sessions.create') }}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-orange-50 text-orange-600 rounded-xl font-bold text-xs shadow-sm transition-all">
+                <a href="{{ route('admin.exam-sessions.create') }}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-[#EDF2EE] text-[#1B4D3E] rounded-xl font-bold text-xs shadow-sm transition-all">
                     <i class="ti ti-plus text-sm"></i>
                     <span>Jadwalkan Sesi</span>
                 </a>
@@ -129,8 +129,8 @@
                     'cancelled' => 'Dibatalkan',
                 ];
             @endphp
-            <div class="bg-white rounded-xl border border-slate-200/80 shadow-2xs hover:shadow-sm hover:border-orange-300 transition-all px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3 group"
-                 :class="selectedSessions.includes({{ $session->id }}) ? 'border-orange-400 bg-orange-50/20 ring-1 ring-orange-200' : ''">
+            <div class="bg-white rounded-xl border border-slate-200/80 shadow-2xs hover:shadow-sm hover:border-[#1B4D3E]/50 transition-all px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3 group"
+                 :class="selectedSessions.includes({{ $session->id }}) ? 'border-[#1B4D3E] bg-[#EDF2EE]/40 ring-1 ring-[#1B4D3E]/20' : ''">
                 
                 <!-- Left: Checkbox, Number, Title & Package -->
                 <div class="flex items-start gap-3 flex-1 min-w-0">
@@ -138,7 +138,7 @@
                         <input type="checkbox" 
                                value="{{ $session->id }}" 
                                x-model.number="selectedSessions"
-                               class="w-4 h-4 rounded border-slate-300 text-orange-600 focus:ring-orange-400 transition-all cursor-pointer">
+                               class="w-4 h-4 rounded border-slate-300 text-[#1B4D3E] focus:ring-[#1B4D3E]/25 transition-all cursor-pointer">
                         <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-500 font-bold text-[11px] flex items-center justify-center shrink-0">
                             {{ $itemIndex }}
                         </span>
@@ -147,7 +147,7 @@
                     <!-- Session Info -->
                     <div class="min-w-0 flex-1">
                         <div class="flex items-center gap-2 flex-wrap">
-                            <a href="{{ route('admin.exam-sessions.show', $session) }}" class="text-xs font-bold text-slate-800 hover:text-orange-600 transition-colors">
+                            <a href="{{ route('admin.exam-sessions.show', $session) }}" class="text-xs font-bold text-slate-800 hover:text-[#1B4D3E] transition-colors">
                                 {{ $session->title }}
                             </a>
                             <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border {{ $colors[$status] ?? 'bg-slate-100 text-slate-600' }}">
@@ -155,11 +155,11 @@
                             </span>
                         </div>
                         <div class="flex items-center gap-3 mt-1 text-[11px] text-slate-400 flex-wrap">
-                            <span class="font-semibold text-orange-600 flex items-center gap-1">
+                            <span class="font-semibold text-[#1B4D3E] flex items-center gap-1">
                                 <i class="ti ti-box text-xs"></i>
                                 {{ $session->examPackage->title ?? '-' }}
                             </span>
-                            <span>•</span>
+                            <span>&bull;</span>
                             <span class="flex items-center gap-1">
                                 <i class="ti ti-clock-play text-xs text-emerald-500"></i>
                                 {{ $session->start_time->format('d M Y, H:i') }} - {{ $session->end_time->format('H:i') }}
@@ -174,7 +174,7 @@
                     <div class="flex items-center gap-1.5 group/token bg-slate-50 border border-slate-200/80 rounded-lg px-2.5 py-1">
                         <span class="text-[10px] font-bold uppercase text-slate-400">Token:</span>
                         <code class="text-xs font-black text-slate-800 tracking-wider select-all">{{ $session->token }}</code>
-                        <button onclick="copyToken('{{ $session->token }}')" class="text-slate-400 hover:text-orange-600 transition-colors ml-0.5" title="Salin Token">
+                        <button onclick="copyToken('{{ $session->token }}')" class="text-slate-400 hover:text-[#1B4D3E] transition-colors ml-0.5" title="Salin Token">
                             <i class="ti ti-copy text-sm"></i>
                         </button>
                     </div>
@@ -208,7 +208,7 @@
             </div>
             @empty
             <div class="bg-white rounded-2xl border border-slate-100 p-12 text-center">
-                <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center mx-auto mb-3">
+                <div class="w-12 h-12 rounded-2xl bg-[#EDF2EE] text-[#1B4D3E] flex items-center justify-center mx-auto mb-3">
                     <i class="ti ti-calendar-off text-2xl"></i>
                 </div>
                 <h4 class="text-sm font-bold text-slate-800">Belum ada sesi ujian</h4>
@@ -259,7 +259,7 @@
             text: "Sesi ujian ini akan dihapus secara permanen beserta data hasil siswa!",
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#f97316',
+            confirmButtonColor: '#1B4D3E',
             cancelButtonColor: '#ef4444',
             confirmButtonText: 'Ya, hapus!',
             cancelButtonText: 'Batal',
@@ -281,7 +281,7 @@
             text: "Semua sesi ujian yang Anda pilih beserta data hasil ujian siswa terkait akan dihapus secara permanen!",
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#f97316',
+            confirmButtonColor: '#1B4D3E',
             cancelButtonColor: '#ef4444',
             confirmButtonText: 'Ya, hapus terpilih!',
             cancelButtonText: 'Batal',
@@ -312,7 +312,7 @@
             title: 'Berhasil!',
             text: "{{ session('success') }}",
             icon: 'success',
-            confirmButtonColor: '#f97316',
+            confirmButtonColor: '#1B4D3E',
             confirmButtonText: 'OK',
             customClass: {
                 popup: 'rounded-3xl border border-slate-100',
@@ -326,7 +326,7 @@
             title: 'Gagal!',
             text: "{{ session('error') }}",
             icon: 'error',
-            confirmButtonColor: '#f97316',
+            confirmButtonColor: '#1B4D3E',
             confirmButtonText: 'OK',
             customClass: {
                 popup: 'rounded-3xl border border-slate-100',

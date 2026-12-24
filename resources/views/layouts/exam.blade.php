@@ -35,10 +35,10 @@
     onpaste="return false">
 
     <!-- Modern Exam Header -->
-    <header class="bg-indigo-700 text-white shadow-xl px-6 py-4 flex items-center justify-between z-50 shrink-0">
+    <header class="bg-[#1B4D3E] text-white shadow-xl px-6 py-4 flex items-center justify-between z-50 shrink-0">
         <div class="flex items-center gap-6">
             <!-- Brand/Logo Area -->
-            <div class="flex items-center gap-3 pr-6 border-r border-indigo-500/50">
+            <div class="flex items-center gap-3 pr-6 border-r border-[#2A6854]">
                 @php 
                     $siteTitle = \App\Models\Setting::getValue('site_title', 'CBT Tryout SNBT'); 
                     $siteLogo = \App\Models\Setting::getValue('site_logo');
@@ -53,14 +53,14 @@
                     </div>
                 @endif
                 <div class="hidden md:block">
-                    <h1 class="text-sm font-bold tracking-wider uppercase text-indigo-100">{{ $siteTitle }}</h1>
+                    <h1 class="text-sm font-bold tracking-wider uppercase text-[#DCE8E2]">{{ $siteTitle }}</h1>
                     <p class="text-base font-bold truncate max-w-[200px]">@yield('exam_title', 'Loading...')</p>
                 </div>
             </div>
 
             <!-- Subtest Title -->
             <div class="hidden lg:flex flex-col">
-                <span class="text-xs font-semibold text-indigo-200 uppercase">Subtes Aktif</span>
+                <span class="text-xs font-semibold text-[#C8DBD2] uppercase">Subtes Aktif</span>
                 <span class="text-lg font-bold">@yield('subtest_title', '...')</span>
             </div>
         </div>
@@ -68,27 +68,27 @@
         <!-- Timer & Actions -->
         <div class="flex items-center gap-4 sm:gap-10">
             <!-- Global Timer -->
-            <div class="flex items-center gap-3 bg-indigo-800/50 px-5 py-2.5 rounded-2xl border border-indigo-400/20 backdrop-blur-sm">
-                <svg class="w-6 h-6 text-indigo-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="flex items-center gap-3 bg-[#143B2F]/80 px-5 py-2.5 rounded-2xl border border-[#C9B07E]/30 backdrop-blur-sm">
+                <svg class="w-6 h-6 text-[#C8DBD2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <div class="flex flex-col leading-none">
-                    <span class="text-[10px] font-bold text-indigo-200 uppercase mb-0.5">Sisa Waktu</span>
+                    <span class="text-[10px] font-bold text-[#C8DBD2] uppercase mb-0.5">Sisa Waktu</span>
                     <span class="text-xl font-bold mono" id="exam-timer">--:--:--</span>
                 </div>
             </div>
 
             <!-- User Info -->
-            <div class="flex items-center gap-4 pl-4 border-l border-indigo-500/50">
+            <div class="flex items-center gap-4 pl-4 border-l border-[#2A6854]">
                 <div class="text-right hidden sm:block">
-                    <p class="text-xs font-bold text-indigo-200 uppercase">Peserta</p>
+                    <p class="text-xs font-bold text-[#C8DBD2] uppercase">Peserta</p>
                     <p class="text-sm font-bold truncate max-w-[150px]">{{ Auth::user()->name }}</p>
                 </div>
                 <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=6366f1&color=fff" 
-                     class="w-10 h-10 rounded-xl border-2 border-indigo-400/30">
+                     class="w-10 h-10 rounded-xl border-2 border-[#C9B07E]/40">
             </div>
             
-            <button class="lg:hidden p-2 bg-indigo-800 rounded-lg" id="toggle-nav">
+            <button class="lg:hidden p-2 bg-[#143B2F] rounded-lg" id="toggle-nav">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
@@ -126,7 +126,7 @@
                 <div class="w-2 h-2 rounded-full bg-slate-400 animate-pulse"></div>
                 <span class="text-xs font-bold uppercase tracking-wider">Status: Terkoneksi</span>
             </div>
-            <div class="hidden sm:flex items-center gap-2 px-3 py-1 bg-indigo-50 rounded-full text-indigo-600">
+            <div class="hidden sm:flex items-center gap-2 px-3 py-1 bg-[#EDF2EE] rounded-full text-[#1B4D3E]">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
@@ -152,7 +152,7 @@
                 Anda dilarang berpindah tab atau aplikasi selama ujian berlangsung. Aktivitas ini telah dicatat oleh sistem dan dilaporkan ke admin.
             </p>
             <button onclick="document.getElementById('cheat-warning').classList.add('hidden')" 
-                    class="w-full bg-indigo-600 text-white font-bold py-4 px-6 rounded-2xl hover:bg-indigo-700 transition-all shadow-xl shadow-indigo-200">
+                    class="w-full bg-[#1B4D3E] text-white font-bold py-4 px-6 rounded-2xl hover:bg-[#143B2F] transition-all shadow-xl shadow-[#1B4D3E]/15">
                 Lanjutkan Ujian
             </button>
         </div>

@@ -22,7 +22,7 @@
     <div class="bg-white border border-slate-200 rounded-2xl shadow-xs overflow-hidden">
         <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
             {{-- Left: Big Score & Accuracy Visualizer --}}
-            <div class="lg:col-span-5 p-8 flex flex-col items-center justify-center text-center bg-gradient-to-br from-blue-700 to-indigo-900 text-white">
+            <div class="lg:col-span-5 p-8 flex flex-col items-center justify-center text-center bg-gradient-to-br from-[#1B4D3E] to-[#133429] text-white">
                 <div class="relative flex items-center justify-center shrink-0 mb-6">
                     <svg class="w-44 h-44 transform -rotate-90">
                         <circle cx="88" cy="88" r="76" stroke="currentColor" stroke-width="8" fill="transparent" class="text-white/10"/>
@@ -33,13 +33,13 @@
                     </svg>
                     <div class="absolute inset-0 flex flex-col items-center justify-center">
                         <span class="text-4xl font-extrabold text-white tracking-tight leading-none">{{ $stats['accuracy'] }}%</span>
-                        <span class="text-[9px] font-bold text-blue-200 uppercase tracking-widest mt-1.5">Rasio Akurasi</span>
+                        <span class="text-[9px] font-bold text-[#C8DBD2] uppercase tracking-widest mt-1.5">Rasio Akurasi</span>
                     </div>
                 </div>
 
                 <div class="space-y-1.5">
                     <h3 class="text-3xl font-extrabold text-white tracking-tight leading-none">{{ $totalScore }}</h3>
-                    <p class="text-[10px] font-bold text-blue-200 uppercase tracking-wider">Total Skor Diperoleh</p>
+                    <p class="text-[10px] font-bold text-[#C8DBD2] uppercase tracking-wider">Total Skor Diperoleh</p>
                 </div>
             </div>
 
@@ -47,7 +47,7 @@
             <div class="lg:col-span-7 p-8 flex flex-col justify-between gap-6 bg-white">
                 <div class="space-y-4">
                     <div class="space-y-1">
-                        <span class="px-2.5 py-0.5 bg-blue-50 border border-blue-100 rounded text-[9px] font-bold text-blue-700 uppercase tracking-wider">
+                        <span class="px-2.5 py-0.5 bg-[#EDF2EE] border border-[#D7E2DA] rounded text-[9px] font-bold text-[#1B4D3E] uppercase tracking-wider">
                             {{ str_replace('_', ' ', $package->type) }}
                         </span>
                         <h2 class="text-xl font-bold text-slate-800 leading-snug pt-1">{{ $session->title }}</h2>
@@ -135,7 +135,7 @@
                             <span class="text-xs font-bold text-slate-800 shrink-0 ml-4">{{ $sub['score'] }}%</span>
                         </div>
                         <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                            <div class="h-full bg-blue-600 rounded-full transition-all duration-700" style="width: {{ $sub['score'] }}%"></div>
+                            <div class="h-full bg-[#1B4D3E] rounded-full transition-all duration-700" style="width: {{ $sub['score'] }}%"></div>
                         </div>
                         <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block pt-0.5">{{ $sub['correct'] }} dari {{ $sub['total'] }} soal benar</span>
                     </div>
@@ -162,15 +162,15 @@
 
             <div class="bg-slate-900 rounded-xl p-5 text-white space-y-5 shadow-xs border border-slate-800">
                 <div class="space-y-1.5">
-                    <span class="text-blue-400 text-[9px] font-bold uppercase tracking-wider">Analisis Performa</span>
+                    <span class="text-[#C9B07E] text-[9px] font-bold uppercase tracking-wider">Analisis Performa</span>
                     <p class="text-xs font-medium leading-relaxed text-slate-300">
                         Berdasarkan pengerjaan siswa ini, subtest dengan skor terendah adalah:
-                        <span class="text-blue-300 font-bold block mt-1">"{{ $breakdown->sortBy('score')->first()['title'] ?? '-' }}"</span>
+                        <span class="text-[#DCE8E2] font-bold block mt-1">"{{ $breakdown->sortBy('score')->first()['title'] ?? '-' }}"</span>
                     </p>
                 </div>
 
                 <div class="space-y-2.5 pt-4 border-t border-slate-800">
-                    <a href="{{ route('admin.exam-sessions.student-explanation', [$examSession, $examResult]) }}" class="block w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold uppercase tracking-wider text-center transition-all shadow-sm">
+                    <a href="{{ route('admin.exam-sessions.student-explanation', [$examSession, $examResult]) }}" class="block w-full py-2.5 bg-[#1B4D3E] hover:bg-[#143B2F] text-white rounded-lg text-xs font-bold uppercase tracking-wider text-center transition-all shadow-sm">
                         Lihat Detail Pembahasan & Jawaban
                     </a>
                     <button onclick="window.print()" class="block w-full py-2 bg-transparent hover:text-white text-slate-400 text-[10px] font-bold uppercase tracking-wider text-center transition-all">
@@ -202,11 +202,11 @@
                         data: scores,
                         fill: true,
                         backgroundColor: isRadar ? 'rgba(37, 99, 235, 0.08)' : 'rgba(37, 99, 235, 0.8)',
-                        borderColor: '#2563eb',
-                        pointBackgroundColor: '#2563eb',
+                        borderColor: '#1B4D3E',
+                        pointBackgroundColor: '#1B4D3E',
                         pointBorderColor: '#fff',
                         pointHoverBackgroundColor: '#fff',
-                        pointHoverBorderColor: '#2563eb',
+                        pointHoverBorderColor: '#1B4D3E',
                         borderWidth: isRadar ? 2 : 1,
                         borderRadius: isRadar ? 0 : 6,
                         tension: 0.4
@@ -262,6 +262,6 @@
         body { background: white; }
         .max-w-5xl { max-width: 100%; margin: 0; padding: 0; }
         .bg-slate-900 { background: #f8fafc !important; color: #1e293b !important; }
-        .text-blue-400, .text-blue-300 { color: #2563eb !important; }
+        .text-[#C9B07E], .text-[#DCE8E2] { color: #1B4D3E !important; }
     }
 </style>

@@ -4,15 +4,15 @@
 @section('page_subtitle', 'Kelola identitas dan konfigurasi global platform CBT.')
 
 @section('content')
-<div x-data="{ activeTab: '{{ array_keys($settings->toArray())[0] ?? 'general' }}' }" class="max-w-4xl space-y-6">
-    
+<div x-data="{ activeTab: '{{ array_keys($settings->toArray())[0] ?? 'general' }}' }" class="w-full max-w-4xl space-y-4">
+
     {{-- Tabs Navigation --}}
     <div class="border-b border-slate-200">
         <nav class="-mb-px flex space-x-6" aria-label="Tabs">
             @foreach($settings as $group => $items)
-            <button type="button" @click="activeTab = '{{ $group }}'" 
-                    :class="activeTab === '{{ $group }}' ? 'border-indigo-600 text-indigo-600' : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'"
-                    class="whitespace-nowrap pb-4 px-1 border-b-2 font-semibold text-xs uppercase tracking-wider transition-all whitespace-nowrap bg-transparent">
+            <button type="button" @click="activeTab = '{{ $group }}'"
+                    :class="activeTab === '{{ $group }}' ? 'border-[#1B4D3E] text-[#1B4D3E]' : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'"
+                    class="whitespace-nowrap pb-3 px-1 border-b-2 font-bold text-xs uppercase tracking-wider transition-all bg-transparent">
                 {{ str_replace('_', ' ', $group) }}
             </button>
             @endforeach
@@ -20,55 +20,62 @@
     </div>
 
     {{-- Form --}}
-    <form action="{{ route('admin.settings.update') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+    <form action="{{ route('admin.settings.update') }}" method="POST" enctype="multipart/form-data" class="space-y-4 v2-validate" novalidate>
         @csrf
-        
+
         @foreach($settings as $group => $items)
-        <div x-show="activeTab === '{{ $group }}'" 
+        <div x-show="activeTab === '{{ $group }}'"
              x-transition:enter="transition ease-out duration-200"
              x-transition:enter-start="opacity-0 translate-y-2"
              x-transition:enter-end="opacity-100 translate-y-0"
-             class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-            
+             class="bg-white rounded-xl border border-slate-200/80 shadow-2xs overflow-hidden">
+
             {{-- Group Header --}}
-            <div class="p-5 border-b border-slate-200 bg-slate-50/50">
-                <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">
+            <div class="px-5 py-3.5 border-b border-slate-100 bg-slate-50/50 flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-lg bg-[#1B4D3E] text-white flex items-center justify-center shrink-0">
+                    <i class="ti ti-settings text-sm"></i>
+                </div>
+                <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">
                     Pengaturan {{ str_replace('_', ' ', $group) }}
                 </h3>
             </div>
-            
+
             {{-- Fields List --}}
-            <div class="p-6 md:p-8 space-y-6">
+            <div class="p-5 space-y-3">
                 @foreach($items as $item)
-                <div class="space-y-2">
-                    <label class="text-xs font-semibold text-slate-700 flex items-center justify-between">
+                <div class="field-group">
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1 flex items-center justify-between">
                         <span class="capitalize">{{ str_replace('_', ' ', $item->key) }}</span>
-                        <code class="text-[10px] font-bold text-slate-400 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md">KEY: {{ $item->key }}</code>
+                        <code class="text-[10px] font-mono-code font-semibold text-slate-400 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded">{{ $item->key }}</code>
                     </label>
-                    
+
                     @if($item->type === 'image')
-                        <div class="flex items-center gap-5 p-4 rounded-xl border border-slate-200 bg-slate-50/20">
-                            {{-- Preview image --}}
-                            <div class="w-16 h-16 rounded-xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+                        <div class="flex items-center gap-4 p-3.5 rounded-lg border border-slate-200 bg-slate-50/40">
+                            <div class="w-14 h-14 rounded-lg bg-white border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
                                 @if($item->value)
                                     <img src="{{ Storage::url($item->value) }}" class="w-full h-full object-contain p-1">
                                 @else
-                                    <svg class="w-6 h-6 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002-2z" />
-                                    </svg>
+                                    <i class="ti ti-photo text-xl text-slate-300"></i>
                                 @endif
                             </div>
-                            
-                            {{-- Input file --}}
+
                             <div class="flex-grow">
-                                <input type="file" name="{{ $item->key }}" class="block w-full text-xs text-slate-500 file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 transition-all cursor-pointer">
-                                <p class="mt-1.5 text-[10px] text-slate-400">Pilih gambar baru untuk memperbarui (Format: PNG, JPG, maks 1MB)</p>
+                                <input type="file" name="{{ $item->key }}" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-[#EDF2EE] file:text-[#1B4D3E] hover:file:bg-[#DCE7DF] transition-all cursor-pointer">
+                                <p class="mt-1 text-[10.5px] text-slate-400">Pilih gambar baru untuk memperbarui (Format: PNG, JPG, maks 1MB)</p>
                             </div>
                         </div>
                     @else
-                        <input type="text" name="{{ $item->key }}" value="{{ $item->value }}" 
-                               class="w-full border-slate-200 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-indigo-100 focus:border-indigo-500 py-2.5 px-4 transition-all bg-slate-50/20" 
-                               placeholder="Masukkan {{ str_replace('_', ' ', $item->key) }}...">
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                <i class="ti ti-adjustments-horizontal text-sm"></i>
+                            </div>
+                            <input type="text" name="{{ $item->key }}" value="{{ old($item->key, $item->value) }}"
+                                   class="w-full h-[36px] pl-8 pr-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]/20 focus:border-[#1B4D3E] transition @error($item->key) border-rose-500 ring-2 ring-rose-500/20 @enderror"
+                                   placeholder="Masukkan {{ str_replace('_', ' ', $item->key) }}...">
+                        </div>
+                        @error($item->key)
+                            <p class="field-error-msg text-[11px] font-semibold text-rose-500 mt-1 mb-0">{{ $message }}</p>
+                        @enderror
                     @endif
                 </div>
                 @endforeach
@@ -77,12 +84,10 @@
         @endforeach
 
         {{-- Submit Button --}}
-        <div class="flex items-center justify-end">
-            <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider shadow-sm hover:shadow transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                </svg>
-                Simpan Semua Perubahan
+        <div class="pt-3 flex items-center justify-end gap-2 border-t border-slate-200/80">
+            <button type="submit" class="h-[34px] px-4 text-xs font-bold text-white bg-[#1B4D3E] hover:bg-[#143B2F] rounded-lg shadow-xs inline-flex items-center justify-center gap-1.5 transition cursor-pointer">
+                <i class="ti ti-device-floppy text-sm"></i>
+                <span>Simpan Semua Perubahan</span>
             </button>
         </div>
     </form>

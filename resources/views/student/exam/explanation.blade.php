@@ -11,7 +11,7 @@
         <div
             class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 shrink-0 relative z-[60]">
             <div class="flex items-center gap-4">
-                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                <div class="w-8 h-8 bg-[#1B4D3E] rounded-lg flex items-center justify-center">
                     <svg class="w-4.5 h-4.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
                             d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
@@ -23,7 +23,7 @@
                     </p>
                 </div>
                 <a href="{{ route('student.exam.results', $examResult) }}"
-                    class="ml-2 px-3 py-1.5 border border-slate-200 rounded-lg text-[10px] font-semibold uppercase tracking-wider text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-all flex items-center gap-1.5">
+                    class="ml-2 px-3 py-1.5 border border-slate-200 rounded-lg text-[10px] font-semibold uppercase tracking-wider text-slate-500 hover:text-[#1B4D3E] hover:bg-[#EDF2EE] transition-all flex items-center gap-1.5">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
                             d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
@@ -67,7 +67,7 @@
                     <p class="text-xs text-slate-450 mt-1 max-w-xs leading-relaxed">Belum ada soal tryout yang ditambahkan
                         pada subtest yang telah diselesaikan.</p>
                     <a href="{{ route('student.exam.results', $examResult) }}"
-                        class="mt-6 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold uppercase tracking-wider shadow-sm">Kembali
+                        class="mt-6 px-4 py-2 bg-[#1B4D3E] hover:bg-[#143B2F] text-white rounded-lg text-xs font-bold uppercase tracking-wider shadow-sm">Kembali
                         ke Hasil</a>
                 </div>
             </template>
@@ -81,7 +81,7 @@
                             <div class="space-y-4">
                                 <div class="flex items-center gap-2">
                                     <span
-                                        class="text-[9px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded tracking-wide uppercase border border-blue-100/50"
+                                        class="text-[9px] font-bold text-[#1B4D3E] bg-[#EDF2EE] px-2 py-0.5 rounded tracking-wide uppercase border border-[#D7E2DA]"
                                         x-text="currentQuestion ? currentQuestion.subtest_title : ''"></span>
                                     <span class="text-[10px] font-semibold text-slate-400 uppercase">Soal #<span
                                             x-text="currentIndex + 1"></span></span>
@@ -113,7 +113,7 @@
                                                         Jawaban</span>
                                                     <span x-show="userChoiceId == option.id"
                                                         class="px-2 py-0.5 text-white text-[8px] font-bold uppercase rounded-md shadow-xs"
-                                                        :class="option.is_correct ? 'bg-blue-600' : 'bg-rose-600'">Jawaban
+                                                        :class="option.is_correct ? 'bg-[#1B4D3E]' : 'bg-rose-600'">Jawaban
                                                         Anda</span>
                                                 </div>
 
@@ -165,7 +165,7 @@
                                                     <template x-if="selectedOptionIds.map(Number).includes(option.id)">
                                                         <span
                                                             class="px-2 py-0.5 text-white text-[8px] font-bold uppercase rounded"
-                                                            :class="option.is_correct ? 'bg-blue-600' : 'bg-rose-600'">Pilihan
+                                                            :class="option.is_correct ? 'bg-[#1B4D3E]' : 'bg-rose-600'">Pilihan
                                                             Anda</span>
                                                     </template>
                                                 </div>
@@ -210,7 +210,7 @@
                                                         </td>
                                                         <td class="px-5 py-3">
                                                             <div
-                                                                class="px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-100 rounded text-[9px] font-bold uppercase inline-block">
+                                                                class="px-2.5 py-1 bg-[#EDF2EE] text-[#1B4D3E] border border-[#D7E2DA] rounded text-[9px] font-bold uppercase inline-block">
                                                                 <span x-html="option.content"></span>
                                                             </div>
                                                         </td>
@@ -263,7 +263,7 @@
                                                                 class="text-[9px] text-slate-400 italic">Tidak Terisi</div>
                                                         </td>
                                                         <td class="px-5 py-4">
-                                                            <div class="px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-100 rounded text-[9px] font-bold uppercase inline-block">
+                                                            <div class="px-2.5 py-1 bg-[#EDF2EE] text-[#1B4D3E] border border-[#D7E2DA] rounded text-[9px] font-bold uppercase inline-block">
                                                                 <span x-text="option.is_correct ? 'Benar' : 'Salah'"></span>
                                                             </div>
                                                         </td>
@@ -326,14 +326,14 @@
                                 <div class="p-6 bg-slate-900 rounded-xl text-white space-y-3.5 shadow-sm">
                                     <div class="flex items-center gap-2">
                                         <div
-                                            class="w-7 h-7 bg-blue-600 rounded-lg flex items-center justify-center shrink-0">
+                                            class="w-7 h-7 bg-[#1B4D3E] rounded-lg flex items-center justify-center shrink-0">
                                             <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor"
                                                 viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
                                                     d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                             </svg>
                                         </div>
-                                        <h4 class="text-xs font-bold uppercase tracking-wider text-blue-300">Pembahasan Soal
+                                        <h4 class="text-xs font-bold uppercase tracking-wider text-[#DFCEBA]">Pembahasan Soal
                                         </h4>
                                     </div>
                                     <div class="prose prose-invert prose-sm max-w-none text-slate-300 text-xs font-medium leading-relaxed"
@@ -351,7 +351,7 @@
                     <div class="w-80 bg-white border-l border-slate-200 flex flex-col shrink-0 no-print">
                         <div class="p-5 border-b border-slate-200 bg-slate-50/30">
                             <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                                <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-4 h-4 text-[#1B4D3E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
                                         d="M4 6h16M4 12h16M4 18h16"></path>
                                 </svg>
@@ -388,7 +388,7 @@
                                     class="py-2.5 bg-white border border-slate-200 text-xs font-bold uppercase tracking-wider rounded-lg text-slate-500 enabled:hover:bg-slate-50 hover:text-slate-700 transition-all disabled:opacity-40 shadow-xs">Selanjutnya</button>
                             </div>
                             <button onclick="window.print()"
-                                class="w-full mt-3 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-all shadow-sm">
+                                class="w-full mt-3 py-2.5 bg-[#1B4D3E] hover:bg-[#143B2F] text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-all shadow-sm">
                                 Cetak Pembahasan (PDF)
                             </button>
                         </div>
@@ -568,7 +568,7 @@
                         }
                     }
 
-                    if (isCurrent) return 'bg-blue-600 text-white border-blue-600 ring-2 ring-blue-50';
+                    if (isCurrent) return 'bg-[#1B4D3E] text-white border-[#1B4D3E] ring-2 ring-[#1B4D3E]/15';
                     if (!isAnswered) return 'bg-white text-slate-400 border-slate-200';
                     if (isCorrect) return 'bg-emerald-50 text-emerald-700 border-emerald-200';
                     return 'bg-rose-50 text-rose-700 border-rose-200';

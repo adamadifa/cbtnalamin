@@ -15,7 +15,7 @@
             <div>
                 <div class="flex items-center gap-2">
                     <span class="text-xs font-bold text-slate-800 tracking-tight">Detail Butir Soal</span>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-orange-50 text-orange-600">ID: #{{ $question->id }}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#EDF2EE] text-[#1B4D3E]">ID: #{{ $question->id }}</span>
                 </div>
                 <p class="text-[11px] text-slate-400 font-medium">Materi Uji: <strong class="text-slate-700">{{ $question->subject->name ?? 'Umum' }}</strong></p>
             </div>
@@ -23,7 +23,7 @@
 
         <div class="flex items-center gap-2 self-end sm:self-center">
             <a href="{{ route('admin.questions.edit', $question) }}"
-                class="inline-flex items-center gap-1.5 px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold rounded-xl shadow-sm shadow-orange-500/20 transition-all">
+                class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1B4D3E] hover:bg-[#143B2F] text-white text-xs font-bold rounded-xl shadow-sm shadow-[#1B4D3E]/15 transition-all">
                 <i class="ti ti-edit text-sm"></i>
                 <span>Edit Soal</span>
             </a>
@@ -63,7 +63,7 @@
                     @endif
 
                     @if($question->passageGroup)
-                        <span class="px-2.5 py-1 bg-blue-50 text-blue-700 text-[10px] font-bold tracking-wider rounded-lg flex items-center gap-1">
+                        <span class="px-2.5 py-1 bg-[#EDF2EE] text-[#1B4D3E] text-[10px] font-bold tracking-wider rounded-lg flex items-center gap-1">
                             <i class="ti ti-files text-xs"></i>
                             {{ Str::limit($question->passageGroup->title, 24) }}
                         </span>
@@ -74,7 +74,7 @@
                 @if($question->passageGroup && $question->passageGroup->content)
                     <div class="mb-6 p-4 rounded-xl bg-slate-50/80 border border-slate-200/80 text-xs text-slate-700 leading-relaxed">
                         <div class="flex items-center gap-1.5 font-bold text-slate-800 mb-2">
-                            <i class="ti ti-file-text text-orange-500"></i>
+                            <i class="ti ti-file-text text-[#1B4D3E]"></i>
                             <span>Wacana / Stimulus: {{ $question->passageGroup->title }}</span>
                         </div>
                         <div class="prose prose-sm max-w-none text-slate-600">
@@ -91,7 +91,7 @@
                 <!-- Options / Jawaban Section -->
                 <div class="pt-2">
                     <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                        <i class="ti ti-list-check text-orange-500 text-sm"></i>
+                        <i class="ti ti-list-check text-[#1B4D3E] text-sm"></i>
                         Pilihan Jawaban & Kunci
                     </h4>
 
@@ -103,7 +103,7 @@
                                         <tr class="bg-slate-50 border-b border-slate-200">
                                             <th class="px-4 py-2.5 text-[10px] font-bold text-slate-500 uppercase tracking-wider w-1/2">
                                                 Item Kiri (Premis)</th>
-                                            <th class="px-4 py-2.5 text-[10px] font-bold text-orange-600 uppercase tracking-wider w-1/2">
+                                            <th class="px-4 py-2.5 text-[10px] font-bold text-[#1B4D3E] uppercase tracking-wider w-1/2">
                                                 Item Kanan (Pasangan)</th>
                                         </tr>
                                     </thead>
@@ -113,7 +113,7 @@
                                                 <td class="px-4 py-3 text-xs font-semibold text-slate-600 leading-relaxed">
                                                     {!! $option->label ?: '<span class="text-slate-350 italic font-normal">Kosong (Distraktor)</span>' !!}
                                                 </td>
-                                                <td class="px-4 py-3 text-xs font-semibold text-orange-700 leading-relaxed bg-orange-50/20">
+                                                <td class="px-4 py-3 text-xs font-semibold text-[#1B4D3E] leading-relaxed bg-[#EDF2EE]/40">
                                                     {!! $option->content !!}
                                                 </td>
                                             </tr>
@@ -157,7 +157,7 @@
             @if($question->explanation)
                 <div class="bg-white rounded-2xl p-6 border border-slate-200/70 shadow-xs">
                     <div class="flex items-center gap-2 mb-3 pb-3 border-b border-slate-100">
-                        <div class="w-7 h-7 bg-orange-50 text-orange-600 rounded-lg flex items-center justify-center">
+                        <div class="w-7 h-7 bg-[#EDF2EE] text-[#1B4D3E] rounded-lg flex items-center justify-center">
                             <i class="ti ti-bulb text-base"></i>
                         </div>
                         <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Pembahasan Soal</h4>

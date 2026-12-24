@@ -1,494 +1,312 @@
 @extends('layouts.admin')
 
-@section('page_title', 'Dashboard')
+@section('page_title', 'Overview')
 
 @section('content')
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pb-6">
+<div class="space-y-6 pb-6 w-full">
 
-    <!-- ==================== LEFT & MIDDLE TWO-COLUMN AREA (lg:col-span-8) ==================== -->
-    <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-5 self-start">
+    {{-- Top Greeting & Quick Actions --}}
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[#E2E8E3]">
+        <div>
+            <h1 class="text-xl font-bold text-[#151F1B] tracking-tight">
+                Ringkasan <span class="font-bold text-[#1B4D3E]">Evaluasi &amp; CBT</span>
+            </h1>
+            <p class="text-xs text-[#52605A] mt-0.5">Pantau aktivitas peserta, bank soal, dan sesi ujian secara real-time.</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+            <a href="{{ route('admin.questions.index') }}" class="px-3.5 py-2 bg-white hover:bg-[#FAFBF9] border border-[#D4DDD7] text-[#1A2420] rounded-lg text-xs font-semibold transition-colors inline-flex items-center gap-1.5">
+                <i class="ti ti-help-hexagon text-sm text-[#1B4D3E]"></i>
+                Bank Soal
+            </a>
+            <a href="{{ route('admin.exam-sessions.index') }}" class="px-3.5 py-2 bg-[#1B4D3E] hover:bg-[#143B2F] text-[#F8F9F6] rounded-lg text-xs font-semibold transition-colors inline-flex items-center gap-1.5">
+                <i class="ti ti-clock-play text-sm text-[#DFCEBA]"></i>
+                Kelola Sesi
+            </a>
+        </div>
+    </div>
 
-        <!-- CARD 1: Sesi Ujian & Peserta (Marketing Channels style) -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-xs flex flex-col justify-between">
-            <div>
-                <div class="flex items-center justify-between mb-2">
-                    <div class="flex items-center gap-1.5">
-                        <h3 class="text-xs font-bold text-slate-700">Tingkat Penyelesaian Ujian</h3>
-                        <span class="w-3.5 h-3.5 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-[9px] font-bold">i</span>
-                    </div>
-                    <a href="{{ route('admin.exam-sessions.index') }}" class="text-[11px] font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1 rounded-lg border border-slate-200/80 bg-white shadow-2xs hover:bg-slate-50 transition-colors">
-                        Details
-                    </a>
+    {{-- Top 4 KPI Summary Cards --}}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {{-- KPI 1: Siswa Terdaftar --}}
+        <div class="bg-white rounded-xl p-5 border border-[#DCE3DD] flex flex-col justify-between space-y-3">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[#52605A]">Siswa Terdaftar</span>
+                <div class="w-8 h-8 rounded-lg bg-[#EDF2EE] text-[#1B4D3E] flex items-center justify-center border border-[#D7E2DA]">
+                    <i class="ti ti-users text-base"></i>
                 </div>
+            </div>
+            <div>
+                <div class="font-mono-code text-2xl font-bold text-[#151F1B]">{{ number_format($stats['total_students']) }}</div>
+                <p class="text-[11px] text-[#64736B] mt-1">
+                    <span class="font-semibold text-[#1B4D3E]">{{ $stats['sma_percent'] }}%</span> berasal dari SMA/MA
+                </p>
+            </div>
+        </div>
 
-                <!-- Big Metric & Badge -->
-                <div class="flex items-baseline gap-2.5 mb-3">
-                    <span class="text-2xl font-black text-slate-900 tracking-tight">{{ $stats['completion_rate'] }}%</span>
-                    <span class="text-[11px] font-bold {{ $stats['finished_attempts'] > 0 ? 'text-emerald-600 bg-emerald-50' : 'text-slate-500 bg-slate-50' }} px-1.5 py-0.5 rounded-md">
-                        {{ $stats['finished_attempts'] }} selesai <span class="font-normal text-slate-500">dari {{ $stats['total_attempts'] }} attempt</span>
+        {{-- KPI 2: Sesi Ujian Aktif --}}
+        <div class="bg-white rounded-xl p-5 border border-[#DCE3DD] flex flex-col justify-between space-y-3">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[#52605A]">Sesi Ujian Aktif</span>
+                <div class="w-8 h-8 rounded-lg bg-[#EDF2EE] text-[#1B4D3E] flex items-center justify-center border border-[#D7E2DA]">
+                    <i class="ti ti-clock-play text-base"></i>
+                </div>
+            </div>
+            <div>
+                <div class="font-mono-code text-2xl font-bold text-[#151F1B]">{{ $stats['active_sessions'] }}</div>
+                <p class="text-[11px] text-[#64736B] mt-1">
+                    <span class="font-semibold text-[#B5945B]">{{ $stats['active_attempts'] }}</span> peserta sedang mengerjakan
+                </p>
+            </div>
+        </div>
+
+        {{-- KPI 3: Bank Soal & Paket --}}
+        <div class="bg-white rounded-xl p-5 border border-[#DCE3DD] flex flex-col justify-between space-y-3">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[#52605A]">Bank Soal</span>
+                <div class="w-8 h-8 rounded-lg bg-[#EDF2EE] text-[#1B4D3E] flex items-center justify-center border border-[#D7E2DA]">
+                    <i class="ti ti-book-2 text-base"></i>
+                </div>
+            </div>
+            <div>
+                <div class="font-mono-code text-2xl font-bold text-[#151F1B]">{{ number_format($stats['total_questions']) }}</div>
+                <p class="text-[11px] text-[#64736B] mt-1">
+                    {{ $stats['total_packages'] }} Paket &middot; {{ $stats['total_subjects'] }} Subtest
+                </p>
+            </div>
+        </div>
+
+        {{-- KPI 4: Tingkat Penyelesaian --}}
+        <div class="bg-white rounded-xl p-5 border border-[#DCE3DD] flex flex-col justify-between space-y-3">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[#52605A]">Penyelesaian Ujian</span>
+                <div class="w-8 h-8 rounded-lg bg-[#EDF2EE] text-[#1B4D3E] flex items-center justify-center border border-[#D7E2DA]">
+                    <i class="ti ti-circle-check text-base"></i>
+                </div>
+            </div>
+            <div>
+                <div class="font-mono-code text-2xl font-bold text-[#1B4D3E]">{{ $stats['completion_rate'] }}%</div>
+                <p class="text-[11px] text-[#64736B] mt-1">
+                    {{ $stats['finished_attempts'] }} selesai dari {{ $stats['total_attempts'] }} attempt
+                </p>
+            </div>
+        </div>
+    </div>
+
+    {{-- Main Two-Column Grid --}}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        {{-- LEFT COLUMN (lg:col-span-7) --}}
+        <div class="lg:col-span-7 space-y-6">
+
+            {{-- Card 1: Aktivitas Ujian Mingguan --}}
+            <div class="bg-white rounded-xl p-6 border border-[#DCE3DD] space-y-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-sm font-bold text-[#1A2420]">Aktivitas Pengerjaan Mingguan</h3>
+                        <p class="text-xs text-[#64736B] mt-0.5">Distribusi pengerjaan ujian dalam 7 hari terakhir</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-md bg-[#EDF2EE] border border-[#D7E2DA] text-[11px] font-semibold text-[#1B4D3E]">
+                        7 Hari Terakhir
                     </span>
                 </div>
 
-                <!-- Segmented Progress Bar (Orange, Amber, Cyan) -->
+                {{-- Clean Bar Chart --}}
+                <div class="bg-[#FAFBF9] rounded-xl p-4 border border-[#EDF1EE]">
+                    <div class="flex items-end justify-between gap-3 h-36 pt-4 px-2">
+                        @foreach($weeklyChart as $item)
+                            @php
+                                $heightPercent = $maxWeeklyCount > 0 ? max(12, round(($item['count'] / $maxWeeklyCount) * 100)) : ($item['is_today'] ? 28 : 12);
+                            @endphp
+                            <div class="flex flex-col items-center gap-2 flex-1 h-full justify-end">
+                                <span class="font-mono-code text-[10px] font-semibold {{ $item['is_today'] ? 'text-[#1B4D3E]' : 'text-[#7A8A82]' }}">
+                                    {{ $item['count'] }}
+                                </span>
+                                <div class="w-full max-w-[28px] {{ $item['is_today'] ? 'bg-[#1B4D3E]' : 'bg-[#CBD8D0]' }} rounded-t-md transition-all" style="height: {{ $heightPercent }}%;"></div>
+                                <span class="text-[11px] font-semibold {{ $item['is_today'] ? 'text-[#1B4D3E]' : 'text-[#64736B]' }}">
+                                    {{ $item['day'] }}
+                                </span>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                {{-- Bottom Stats Row --}}
+                <div class="grid grid-cols-2 gap-4 pt-1 border-t border-[#EDF1EE]">
+                    <div class="pt-3">
+                        <span class="text-[11px] font-medium text-[#64736B]">Total Jawaban Tersimpan</span>
+                        <p class="font-mono-code text-base font-bold text-[#1A2420] mt-0.5">{{ number_format($stats['total_answers']) }}</p>
+                    </div>
+                    <div class="pt-3 border-l border-[#EDF1EE] pl-4">
+                        <span class="text-[11px] font-medium text-[#64736B]">Jawaban 15 Hari Terakhir</span>
+                        <p class="font-mono-code text-base font-bold text-[#1B4D3E] mt-0.5">{{ number_format($stats['recent_answers_count']) }}</p>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Card 2: Performa & Integritas Ujian --}}
+            <div class="bg-white rounded-xl p-6 border border-[#DCE3DD] space-y-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-sm font-bold text-[#1A2420]">Metrik Evaluasi &amp; Integritas</h3>
+                        <p class="text-xs text-[#64736B] mt-0.5">Ringkasan status pengerjaan dan pengawasan ujian</p>
+                    </div>
+                    <a href="{{ route('admin.exam-sessions.index') }}" class="text-xs font-semibold text-[#1B4D3E] hover:text-[#143B2F] hover:underline">
+                        Lihat Sesi &rarr;
+                    </a>
+                </div>
+
+                {{-- Segmented Progress Bar --}}
                 @php
                     $activePercent = $stats['total_attempts'] > 0 ? round(($stats['active_attempts'] / $stats['total_attempts']) * 100) : 0;
                     $finishedPercent = $stats['total_attempts'] > 0 ? round(($stats['finished_attempts'] / $stats['total_attempts']) * 100) : 0;
                     $otherPercent = max(0, 100 - ($activePercent + $finishedPercent));
                 @endphp
-                <div class="h-2 w-full rounded-full bg-slate-100 flex overflow-hidden gap-1 mb-3">
-                    <div class="bg-orange-500 rounded-full h-full" style="width: {{ max($activePercent, 10) }}%;"></div>
-                    <div class="bg-amber-400 rounded-full h-full" style="width: {{ max($finishedPercent, 10) }}%;"></div>
-                    <div class="bg-emerald-400 rounded-full h-full" style="width: {{ max($otherPercent, 10) }}%;"></div>
-                </div>
-
-                <!-- Legend indicators -->
-                <div class="flex items-center gap-4 text-[11px] font-medium text-slate-500 mb-4">
-                    <span class="flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-orange-500"></span> Aktif ({{ $stats['active_attempts'] }})
-                    </span>
-                    <span class="flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-amber-400"></span> Selesai ({{ $stats['finished_attempts'] }})
-                    </span>
-                    <span class="flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Sesi ({{ $stats['active_sessions'] }})
-                    </span>
-                </div>
-
-                <!-- Metric Breakdown Table -->
-                <div class="border-t border-slate-100 pt-3">
-                    <div class="grid grid-cols-12 text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
-                        <span class="col-span-6">Kategori</span>
-                        <span class="col-span-3 text-right">Data</span>
-                        <span class="col-span-3 text-right">Status</span>
+                <div class="space-y-2.5">
+                    <div class="h-2.5 w-full rounded-full bg-[#EDF1EE] flex overflow-hidden gap-0.5">
+                        <div class="bg-[#1B4D3E] h-full" style="width: {{ max($finishedPercent, 8) }}%;"></div>
+                        <div class="bg-[#B5945B] h-full" style="width: {{ max($activePercent, 8) }}%;"></div>
+                        <div class="bg-[#CBD8D0] h-full" style="width: {{ max($otherPercent, 8) }}%;"></div>
                     </div>
+                    <div class="flex flex-wrap items-center gap-5 text-[11px] font-medium text-[#52605A]">
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-[#1B4D3E]"></span> Selesai ({{ $stats['finished_attempts'] }})
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-[#B5945B]"></span> Berjalan ({{ $stats['active_attempts'] }})
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-[#CBD8D0]"></span> Sesi Aktif ({{ $stats['active_sessions'] }})
+                        </span>
+                    </div>
+                </div>
 
-                    <div class="space-y-2.5 text-xs font-semibold">
-                        <div class="grid grid-cols-12 items-center text-slate-700">
-                            <span class="col-span-6 flex items-center gap-2 text-slate-600 font-medium">
-                                <i class="ti ti-users text-slate-400 text-sm shrink-0"></i>
-                                Siswa Terdaftar
-                            </span>
-                            <span class="col-span-3 text-right font-bold text-slate-900">{{ number_format($stats['total_students']) }}</span>
-                            <span class="col-span-3 text-right text-emerald-600 font-bold text-[11px]">Real DB</span>
-                        </div>
-
-                        <div class="grid grid-cols-12 items-center text-slate-700">
-                            <span class="col-span-6 flex items-center gap-2 text-slate-600 font-medium">
-                                <i class="ti ti-clock text-slate-400 text-sm shrink-0"></i>
-                                Durasi Rata-rata
-                            </span>
-                            <span class="col-span-3 text-right font-bold text-slate-900">{{ $stats['avg_duration_minutes'] }} Menit</span>
-                            <span class="col-span-3 text-right text-slate-400 font-medium text-[11px]">Sesi</span>
-                        </div>
-
-                        <div class="grid grid-cols-12 items-center text-slate-700">
-                            <span class="col-span-6 flex items-center gap-2 text-slate-600 font-medium">
-                                <i class="ti ti-circle-check text-slate-400 text-sm shrink-0"></i>
-                                Kelulusan Passing
-                            </span>
-                            <span class="col-span-3 text-right font-bold text-slate-900">{{ $stats['passing_rate'] }}%</span>
-                            <span class="col-span-3 text-right text-emerald-600 font-bold text-[11px]">Score ≥50</span>
-                        </div>
+                {{-- Clean Metric Table --}}
+                <div class="divide-y divide-[#EDF1EE] border-t border-[#EDF1EE] text-xs">
+                    <div class="py-3 flex items-center justify-between">
+                        <span class="text-[#52605A] flex items-center gap-2">
+                            <i class="ti ti-award text-[#1B4D3E] text-sm"></i>
+                            Kelulusan Passing (Skor &ge; 50)
+                        </span>
+                        <span class="font-mono-code font-bold text-[#1B4D3E]">{{ $stats['passing_rate'] }}%</span>
+                    </div>
+                    <div class="py-3 flex items-center justify-between">
+                        <span class="text-[#52605A] flex items-center gap-2">
+                            <i class="ti ti-clock text-[#B5945B] text-sm"></i>
+                            Rata-rata Durasi Pengerjaan
+                        </span>
+                        <span class="font-mono-code font-bold text-[#1A2420]">{{ $stats['avg_duration_minutes'] }} Menit</span>
+                    </div>
+                    <div class="py-3 flex items-center justify-between">
+                        <span class="text-[#52605A] flex items-center gap-2">
+                            <i class="ti ti-shield-alert text-sm {{ $stats['total_violations'] > 0 ? 'text-rose-600' : 'text-[#1B4D3E]' }}"></i>
+                            Pelanggaran Terdeteksi (Tab Switch)
+                        </span>
+                        <span class="font-mono-code font-bold {{ $stats['total_violations'] > 0 ? 'text-rose-600' : 'text-[#1B4D3E]' }}">
+                            {{ $stats['total_violations'] }} {{ $stats['total_violations'] > 0 ? '(Perlu Cek)' : '(Aman)' }}
+                        </span>
                     </div>
                 </div>
             </div>
-
-            <!-- View Reports Link Button -->
-            <a href="{{ route('admin.exam-sessions.index') }}" class="mt-4 w-full py-2 bg-slate-50 hover:bg-slate-100 text-slate-600 font-semibold text-xs rounded-xl border border-slate-100 text-center transition-colors">
-                Lihat Laporan Sesi
-            </a>
         </div>
 
-        <!-- CARD 2: Bank Soal & Materi Uji (Product Categories style) -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-xs flex flex-col justify-between">
-            <div>
-                <div class="flex items-center justify-between mb-2">
-                    <div class="flex items-center gap-1.5">
-                        <h3 class="text-xs font-bold text-slate-700">Bank & Kategori Soal</h3>
-                        <span class="w-3.5 h-3.5 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-[9px] font-bold">i</span>
-                    </div>
-                    <a href="{{ route('admin.questions.index') }}" class="text-[11px] font-semibold text-slate-600 hover:text-slate-900 px-2.5 py-1 rounded-lg border border-slate-200/80 bg-white shadow-2xs hover:bg-slate-50 transition-colors">
-                        Details
-                    </a>
-                </div>
+        {{-- RIGHT COLUMN (lg:col-span-5) --}}
+        <div class="lg:col-span-5 space-y-6">
 
-                <!-- Big Metric & Badge -->
-                <div class="flex items-baseline gap-2.5 mb-4">
-                    <span class="text-2xl font-black text-slate-900 tracking-tight">{{ number_format($stats['total_questions']) }}</span>
-                    <span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md">
-                        {{ $stats['total_packages'] }} Paket Tryout
+            {{-- Card 3: Distribusi Sekolah Siswa --}}
+            <div class="bg-white rounded-xl p-6 border border-[#DCE3DD] space-y-5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-sm font-bold text-[#1A2420]">Distribusi Asal Sekolah</h3>
+                        <p class="text-xs text-[#64736B] mt-0.5">Komposisi peserta berdasarkan jenjang</p>
+                    </div>
+                    <span class="font-mono-code text-xs font-semibold text-[#1B4D3E] bg-[#EDF2EE] px-2.5 py-1 rounded-md">
+                        {{ $stats['total_students'] }} Siswa
                     </span>
                 </div>
 
-                <!-- Orange Equalizer / Vertical Bar Stripes (exact match to screenshot) -->
-                <div class="bg-slate-50/70 rounded-xl p-3 border border-slate-100 mb-4">
-                    <div class="flex items-end justify-between gap-1 h-9 px-1">
-                        <div class="w-1.5 bg-orange-500 rounded-full h-8"></div>
-                        <div class="w-1.5 bg-orange-500 rounded-full h-6"></div>
-                        <div class="w-1.5 bg-orange-500 rounded-full h-9"></div>
-                        <div class="w-1.5 bg-orange-500 rounded-full h-7"></div>
-                        <div class="w-1.5 bg-orange-500 rounded-full h-5"></div>
-                        <div class="w-1.5 bg-orange-500 rounded-full h-8"></div>
-                        <div class="w-1.5 bg-orange-500 rounded-full h-9"></div>
-                        <div class="w-1.5 bg-orange-500 rounded-full h-6"></div>
-                        <div class="w-1.5 bg-orange-500 rounded-full h-7"></div>
-                        <div class="w-1.5 bg-orange-500 rounded-full h-9"></div>
-                        <div class="w-1.5 bg-orange-500 rounded-full h-5"></div>
-                        <div class="w-1.5 bg-orange-500 rounded-full h-8"></div>
-                        <div class="w-1.5 bg-orange-500 rounded-full h-6"></div>
-                        <div class="w-1.5 bg-orange-500 rounded-full h-9"></div>
-                        <div class="w-1.5 bg-orange-500 rounded-full h-7"></div>
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-between text-xs font-semibold text-slate-700 pb-3 border-b border-slate-100">
-                    <div class="flex items-center gap-2">
-                        <span class="text-slate-600">Materi Uji</span>
-                        <div class="flex items-center gap-0.5 text-slate-400 text-xs">
-                            <button class="hover:text-slate-600"><i class="ti ti-chevron-left text-xs"></i></button>
-                            <button class="hover:text-slate-600"><i class="ti ti-chevron-right text-xs"></i></button>
-                        </div>
-                    </div>
-                    <div>
-                        <span class="font-bold text-slate-900">{{ $stats['total_subjects'] }} Subtest</span>
-                        <span class="text-emerald-600 font-bold text-[11px] ml-1">Aktif</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Segmen Donut Chart (Customer Segments style) -->
-            <div class="pt-4">
-                <div class="flex items-center justify-between mb-3">
-                    <div class="flex items-center gap-1.5">
-                        <h3 class="text-xs font-bold text-slate-700">Distribusi Sekolah Siswa</h3>
-                        <span class="w-3.5 h-3.5 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-[9px] font-bold">i</span>
-                    </div>
-                    <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded-md">Total {{ $stats['total_students'] }}</span>
-                </div>
-
-                <div class="flex items-center gap-4">
-                    <!-- Donut SVG (Orange, Amber, Cyan) -->
-                    @php
-                        $smaDash = max(1, round($stats['sma_percent'] * 0.88));
-                        $smkDash = max(1, round($stats['smk_percent'] * 0.88));
-                        $umumDash = max(1, round($stats['umum_percent'] * 0.88));
-                    @endphp
-                    <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+                @php
+                    $smaDash = max(1, round($stats['sma_percent'] * 0.88));
+                    $smkDash = max(1, round($stats['smk_percent'] * 0.88));
+                    $umumDash = max(1, round($stats['umum_percent'] * 0.88));
+                @endphp
+                <div class="flex items-center gap-6">
+                    <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
                         <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-                            <circle cx="18" cy="18" r="14" fill="none" stroke="#e2e8f0" stroke-width="4"></circle>
+                            <circle cx="18" cy="18" r="14" fill="none" stroke="#EDF1EE" stroke-width="4"></circle>
                             @if($stats['sma_percent'] > 0)
-                                <circle cx="18" cy="18" r="14" fill="none" stroke="#f97316" stroke-width="4" stroke-dasharray="{{ $smaDash }} {{ 88 - $smaDash }}" stroke-dashoffset="0"></circle>
+                                <circle cx="18" cy="18" r="14" fill="none" stroke="#1B4D3E" stroke-width="4" stroke-dasharray="{{ $smaDash }} {{ 88 - $smaDash }}" stroke-dashoffset="0"></circle>
                             @endif
                             @if($stats['smk_percent'] > 0)
-                                <circle cx="18" cy="18" r="14" fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="{{ $smkDash }} {{ 88 - $smkDash }}" stroke-dashoffset="-{{ $smaDash }}"></circle>
+                                <circle cx="18" cy="18" r="14" fill="none" stroke="#B5945B" stroke-width="4" stroke-dasharray="{{ $smkDash }} {{ 88 - $smkDash }}" stroke-dashoffset="-{{ $smaDash }}"></circle>
                             @endif
                             @if($stats['umum_percent'] > 0)
-                                <circle cx="18" cy="18" r="14" fill="none" stroke="#06b6d4" stroke-width="4" stroke-dasharray="{{ $umumDash }} {{ 88 - $umumDash }}" stroke-dashoffset="-{{ $smaDash + $smkDash }}"></circle>
+                                <circle cx="18" cy="18" r="14" fill="none" stroke="#7D9B8F" stroke-width="4" stroke-dasharray="{{ $umumDash }} {{ 88 - $umumDash }}" stroke-dashoffset="-{{ $smaDash + $smkDash }}"></circle>
                             @endif
                         </svg>
                     </div>
 
-                    <!-- Breakdown Numbers -->
-                    <div class="flex-1 space-y-1.5 text-xs">
+                    <div class="flex-1 space-y-2.5 text-xs">
                         <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-orange-500 shrink-0"></span>
-                                <span class="text-slate-500 font-medium text-[11px]">SMA/MA</span>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#1B4D3E] shrink-0"></span>
+                                <span class="text-[#52605A] font-medium">SMA / MA</span>
                             </div>
-                            <span class="font-bold text-slate-800 text-[11px]">{{ $stats['sma_count'] }} <span class="text-slate-400 font-normal">{{ $stats['sma_percent'] }}%</span></span>
-                        </div>
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
-                                <span class="text-slate-500 font-medium text-[11px]">SMK</span>
-                            </div>
-                            <span class="font-bold text-slate-800 text-[11px]">{{ $stats['smk_count'] }} <span class="text-slate-400 font-normal">{{ $stats['smk_percent'] }}%</span></span>
+                            <span class="font-mono-code font-bold text-[#1A2420]">{{ $stats['sma_count'] }} <span class="text-[#7A8A82] font-normal">({{ $stats['sma_percent'] }}%)</span></span>
                         </div>
                         <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-cyan-500 shrink-0"></span>
-                                <span class="text-slate-500 font-medium text-[11px]">Umum</span>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#B5945B] shrink-0"></span>
+                                <span class="text-[#52605A] font-medium">SMK</span>
                             </div>
-                            <span class="font-bold text-slate-800 text-[11px]">{{ $stats['umum_count'] }} <span class="text-slate-400 font-normal">{{ $stats['umum_percent'] }}%</span></span>
+                            <span class="font-mono-code font-bold text-[#1A2420]">{{ $stats['smk_count'] }} <span class="text-[#7A8A82] font-normal">({{ $stats['smk_percent'] }}%)</span></span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#7D9B8F] shrink-0"></span>
+                                <span class="text-[#52605A] font-medium">Umum</span>
+                            </div>
+                            <span class="font-mono-code font-bold text-[#1A2420]">{{ $stats['umum_count'] }} <span class="text-[#7A8A82] font-normal">({{ $stats['umum_percent'] }}%)</span></span>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- CARD 3: Tracking Kehadiran / Grafik Step (Shipping Tracking style) -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-xs flex flex-col justify-between">
-            <div>
-                <div class="flex items-center justify-between mb-2">
-                    <div class="flex items-center gap-1.5">
-                        <h3 class="text-xs font-bold text-slate-700">Kehadiran Peserta</h3>
-                        <span class="w-3.5 h-3.5 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-[9px] font-bold">i</span>
-                    </div>
-                    <div class="flex items-center gap-1 text-[11px] font-semibold text-slate-600 px-2 py-0.5 rounded-lg border border-slate-200/80 bg-white">
-                        <span>Database</span>
+            {{-- Card 4: Aktivitas Siswa Terbaru --}}
+            <div class="bg-white rounded-xl p-6 border border-[#DCE3DD] space-y-4">
+                <div class="flex items-center justify-between border-b border-[#EDF1EE] pb-3">
+                    <div>
+                        <h3 class="text-sm font-bold text-[#1A2420]">Aktivitas Siswa Terbaru</h3>
+                        <p class="text-xs text-[#64736B] mt-0.5">Log pengerjaan tryout terkini</p>
                     </div>
                 </div>
 
-                <div class="flex items-baseline gap-2.5 mb-3">
-                    <span class="text-2xl font-black text-slate-900 tracking-tight">{{ number_format($stats['total_students']) }}</span>
-                    <span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md">Total Siswa</span>
-                </div>
-
-                <!-- Pill Badges (Delivered, In-transit, Returned) -->
-                <div class="flex items-center gap-2 mb-4">
-                    <span class="text-[11px] font-bold text-orange-600 bg-orange-50 px-2.5 py-1 rounded-lg">Hadir: {{ $stats['finished_attempts'] }}</span>
-                    <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">Aktif: {{ $stats['active_attempts'] }}</span>
-                    <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">Belum: {{ max(0, $stats['total_students'] - $stats['total_attempts']) }}</span>
-                </div>
-
-                <!-- Sub-header & Controls -->
-                <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-2">
-                    <div class="flex items-center gap-2">
-                        <div class="w-5 h-5 rounded-md bg-orange-100 flex items-center justify-center text-orange-600 text-xs">
-                            <i class="ti ti-file-text"></i>
-                        </div>
-                        <span class="text-slate-700 font-bold text-xs">Paket Tryout UTBK SNBT</span>
-                    </div>
-                    <div class="flex items-center gap-1 text-slate-400 text-xs">
-                        <button class="hover:text-slate-600"><i class="ti ti-chevron-left text-xs"></i></button>
-                        <button class="hover:text-slate-600"><i class="ti ti-chevron-right text-xs"></i></button>
-                    </div>
-                </div>
-
-                <!-- Step Chart (Orange stair graph matching screenshot) -->
-                <div class="h-28 w-full relative pt-2">
-                    <svg class="w-full h-full" viewBox="0 0 240 70" preserveAspectRatio="none">
-                        <!-- Grid lines -->
-                        <line x1="0" y1="18" x2="240" y2="18" stroke="#f1f5f9" stroke-width="1" />
-                        <line x1="0" y1="35" x2="240" y2="35" stroke="#f1f5f9" stroke-width="1" />
-                        <line x1="0" y1="52" x2="240" y2="52" stroke="#f1f5f9" stroke-width="1" />
-
-                        <!-- Step line -->
-                        <polyline fill="none" stroke="#f97316" stroke-width="1.8"
-                            points="0,55 20,55 20,40 35,40 35,32 50,32 50,48 65,48 65,30 85,30 85,42 100,42 100,52 115,52 115,35 130,35 130,48 150,48 150,38 170,38 170,45 190,45 190,25 215,25 215,52 240,52" />
-                    </svg>
-
-                    <!-- Days label -->
-                    <div class="flex justify-between text-[10px] font-semibold text-slate-400 mt-1">
-                        @foreach($weeklyChart as $chartItem)
-                            <span class="{{ $chartItem['is_today'] ? 'text-orange-600 font-bold' : '' }}">{{ $chartItem['day'] }}</span>
-                        @endforeach
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- CARD 4: Channel Sesi & Grafik Tren (Sales Channels + Campaign style) -->
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-xs flex flex-col justify-between">
-            <div>
-                <!-- Top Header -->
-                <div class="flex items-center justify-between mb-2">
-                    <div class="flex items-center gap-1.5">
-                        <h3 class="text-xs font-bold text-slate-700">Tingkat Aktivitas Tryout</h3>
-                        <span class="w-3.5 h-3.5 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-[9px] font-bold">i</span>
-                    </div>
-                    <div class="flex items-center gap-1 text-[11px] font-semibold text-slate-600 px-2 py-0.5 rounded-lg border border-slate-200/80 bg-white">
-                        <span>Aktif</span>
-                    </div>
-                </div>
-
-                <div class="flex items-baseline gap-2.5 mb-1">
-                    <span class="text-2xl font-black text-slate-900 tracking-tight">{{ $stats['active_sessions'] }}</span>
-                    <span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md">Sesi Berjalan</span>
-                </div>
-                <div class="flex justify-between text-[10px] text-slate-400 font-semibold mb-3">
-                    <span>1 Sep 2026</span>
-                    <span>10 Sep 2026</span>
-                </div>
-
-                <!-- Multi-color Segmented Pill Blocks (Blue, Sky, Violet, Orange, Yellow, Green) -->
-                <div class="flex items-center gap-1 h-5 rounded-lg overflow-hidden mb-5">
-                    <div class="bg-blue-600 h-full rounded-md" style="width: 25%;"></div>
-                    <div class="bg-sky-400 h-full rounded-md" style="width: 20%;"></div>
-                    <div class="bg-indigo-500 h-full rounded-md" style="width: 15%;"></div>
-                    <div class="bg-orange-500 h-full rounded-md" style="width: 20%;"></div>
-                    <div class="bg-amber-400 h-full rounded-md" style="width: 12%;"></div>
-                    <div class="bg-emerald-500 h-full rounded-md" style="width: 8%;"></div>
-                </div>
-
-                <!-- Campaign / Submission Rate Section -->
-                <div class="border-t border-slate-100 pt-3">
-                    <div class="flex items-center justify-between mb-2">
-                        <div class="flex items-center gap-1.5">
-                            <h3 class="text-xs font-bold text-slate-700">Tingkat Jawaban Masuk</h3>
-                            <span class="w-3.5 h-3.5 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-[9px] font-bold">i</span>
-                        </div>
-                        <a href="{{ route('admin.exam-sessions.index') }}" class="text-[11px] font-semibold text-slate-600 hover:text-slate-900 px-2 py-0.5 rounded-lg border border-slate-200/80 bg-white">
-                            Details
-                        </a>
-                    </div>
-
-                    <div class="flex items-baseline gap-2 mb-2">
-                        <span class="text-lg font-black text-slate-900 tracking-tight">{{ number_format($stats['total_answers']) }}</span>
-                        <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md">{{ $stats['recent_answers_count'] }} 15 hari terakhir</span>
-                    </div>
-
-                    <!-- Sparkline & Completion percent -->
-                    <div class="flex items-end justify-between gap-3">
-                        <div class="h-10 flex-1 relative">
-                            <svg class="w-full h-full" viewBox="0 0 160 40" preserveAspectRatio="none">
-                                <path fill="none" stroke="#f97316" stroke-width="1.8"
-                                    d="M0,32 Q20,20 40,30 T80,18 T120,28 T160,10" />
-                            </svg>
-                        </div>
-                        <div class="text-right shrink-0">
-                            <span class="text-sm font-black text-slate-900 block leading-tight">{{ $stats['completion_rate'] }}%</span>
-                            <span class="text-[10px] font-medium text-slate-400 block">Selesai tepat waktu</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- ==================== RIGHT COLUMN (lg:col-span-4) - Analytics & Support Style ==================== -->
-    <div class="lg:col-span-4 self-start">
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-xs flex flex-col">
-            
-            <!-- Header: Support Analytics -->
-            <div class="flex items-center justify-between mb-2">
-                <div class="flex items-center gap-1.5">
-                    <h3 class="text-xs font-bold text-slate-700">Analisis CBT</h3>
-                    <span class="w-3.5 h-3.5 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-[9px] font-bold">i</span>
-                </div>
-                <div class="flex items-center gap-1 text-[11px] font-semibold text-slate-600 px-2 py-0.5 rounded-lg border border-slate-200/80 bg-white">
-                    <span>Mingguan</span>
-                    <i class="ti ti-chevron-down text-xs text-slate-400"></i>
-                </div>
-            </div>
-
-            <!-- Big Number -->
-            <div class="flex items-baseline gap-2.5 mb-3">
-                <span class="text-2xl font-black text-slate-900 tracking-tight">{{ number_format($stats['total_students'] + $stats['total_questions']) }}</span>
-                <span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md">
-                    Total Siswa & Soal
-                </span>
-            </div>
-
-            <!-- Pill Tabs (Technical, Billing, Account, Product equivalent) -->
-            <div class="flex items-center gap-1.5 mb-4 overflow-x-auto pb-1 text-[11px] font-semibold">
-                <span class="px-2.5 py-1 rounded-lg bg-orange-50 text-orange-600 font-bold shrink-0">Tryout ({{ $stats['total_packages'] }})</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-50 text-slate-600 hover:bg-slate-100 shrink-0 cursor-pointer">Siswa ({{ $stats['total_students'] }})</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-50 text-slate-600 hover:bg-slate-100 shrink-0 cursor-pointer">Sesi ({{ $stats['active_sessions'] }})</span>
-                <span class="px-2.5 py-1 rounded-lg bg-slate-50 text-slate-600 hover:bg-slate-100 shrink-0 cursor-pointer">Pelanggaran ({{ $stats['total_violations'] }})</span>
-            </div>
-
-            <!-- Bar Chart with Target Tooltip (exact match to screenshot) -->
-            <div class="bg-slate-50/50 rounded-xl p-3 border border-slate-100 mb-4 relative">
-                <!-- Target Tooltip -->
-                <div class="absolute top-4 left-4 bg-slate-900 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-xs flex items-center gap-1 z-10">
-                    <span>Target: 30m</span>
-                </div>
-
-                <!-- Dashed Target Line -->
-                <div class="absolute top-1/2 left-4 right-4 border-b border-dashed border-slate-300 z-0"></div>
-
-                <!-- Bars (Mon-Sun) using Real DB Data -->
-                <div class="flex items-end justify-between gap-2 h-24 pt-4 px-2 relative z-1">
-                    @foreach($weeklyChart as $item)
-                        @php
-                            $heightPercent = $maxWeeklyCount > 0 ? max(15, round(($item['count'] / $maxWeeklyCount) * 100)) : ($item['is_today'] ? 30 : 12);
-                        @endphp
-                        <div class="flex flex-col items-center gap-1 flex-1">
-                            <div class="w-full max-w-[20px] {{ $item['is_today'] ? 'bg-orange-500 shadow-xs' : 'bg-slate-200' }} rounded-t-md" style="height: {{ $heightPercent }}%;"></div>
-                            <span class="text-[9px] font-semibold {{ $item['is_today'] ? 'text-orange-600 font-bold' : 'text-slate-400' }}">{{ $item['day'] }}</span>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-
-            <!-- Tab Underline: All Tickets / Open / Solved -->
-            <div class="flex items-center gap-4 text-xs font-bold border-b border-slate-100 pb-2 mb-3">
-                <span class="text-orange-600 relative pb-2 -mb-2 border-b-2 border-orange-500 cursor-pointer">Aktivitas Ujian</span>
-                <span class="text-slate-400 hover:text-slate-600 cursor-pointer">Sesi Aktif ({{ $stats['active_sessions'] }})</span>
-                <span class="text-slate-400 hover:text-slate-600 cursor-pointer">Pelanggaran ({{ $stats['total_violations'] }})</span>
-            </div>
-
-            <!-- Channels / Performance Table -->
-            <div class="space-y-2.5 text-xs font-semibold pb-4 border-b border-slate-100 mb-4">
-                <div class="grid grid-cols-12 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                    <span class="col-span-6">Metrik Database</span>
-                    <span class="col-span-3 text-right">Nilai</span>
-                    <span class="col-span-3 text-right">Status</span>
-                </div>
-
-                <div class="grid grid-cols-12 items-center">
-                    <div class="col-span-6">
-                        <span class="text-slate-800 font-bold block leading-tight text-xs">Jawaban Tersimpan</span>
-                        <span class="text-[10px] text-slate-400 font-normal">Tabel student_answers</span>
-                    </div>
-                    <span class="col-span-3 text-right font-bold text-slate-900">{{ number_format($stats['total_answers']) }}</span>
-                    <span class="col-span-3 text-right text-emerald-600 font-bold text-[11px]">Online</span>
-                </div>
-
-                <div class="grid grid-cols-12 items-center">
-                    <div class="col-span-6">
-                        <span class="text-slate-800 font-bold block leading-tight text-xs">Rata-rata Durasi Ujian</span>
-                        <span class="text-[10px] text-slate-400 font-normal">Hasil ujian selesai</span>
-                    </div>
-                    <span class="col-span-3 text-right font-bold text-slate-900">{{ $stats['avg_duration_minutes'] }}m</span>
-                    <span class="col-span-3 text-right text-slate-500 font-bold text-[11px]">Sesuai</span>
-                </div>
-
-                <div class="grid grid-cols-12 items-center">
-                    <div class="col-span-6">
-                        <span class="text-slate-800 font-bold block leading-tight text-xs">Total Pelanggaran</span>
-                        <span class="text-[10px] text-slate-400 font-normal">Deteksi integritas browser</span>
-                    </div>
-                    <span class="col-span-3 text-right font-bold {{ $stats['total_violations'] > 0 ? 'text-red-600' : 'text-slate-900' }}">{{ $stats['total_violations'] }}</span>
-                    <span class="col-span-3 text-right {{ $stats['total_violations'] > 0 ? 'text-red-500' : 'text-emerald-600' }} font-bold text-[11px]">
-                        {{ $stats['total_violations'] > 0 ? 'Perlu Cek' : 'Aman' }}
-                    </span>
-                </div>
-            </div>
-
-            <!-- Recent Tickets / Students / Logs List (matching bottom right of screenshot) -->
-            <div>
-                <div class="flex items-center justify-between mb-3">
-                    <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Aktivitas Siswa Terbaru</h4>
-                </div>
-
-                <div class="space-y-3">
-                    @forelse($latestActivities as $index => $act)
+                <div class="divide-y divide-[#EDF1EE]">
+                    @forelse($latestActivities as $act)
                         @php
                             $initial = substr($act['user_name'] ?? 'S', 0, 1);
-                            $badgeColors = [
-                                ['bg' => 'bg-indigo-50', 'text' => 'text-indigo-600'],
-                                ['bg' => 'bg-amber-50', 'text' => 'text-amber-600'],
-                                ['bg' => 'bg-purple-50', 'text' => 'text-purple-600'],
-                            ];
-                            $style = $badgeColors[$index % 3];
                         @endphp
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-8 h-8 rounded-full {{ $style['bg'] }} {{ $style['text'] }} font-black text-xs flex items-center justify-center shrink-0">
+                        <div class="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-9 h-9 rounded-lg bg-[#EDF2EE] border border-[#D7E2DA] text-[#1B4D3E] font-bold text-xs flex items-center justify-center shrink-0">
                                     {{ $initial }}
                                 </div>
-                                <div>
-                                    <h5 class="text-xs font-bold text-slate-800 leading-snug">{{ $act['user_name'] }}</h5>
-                                    <div class="flex items-center gap-1.5 text-[10px]">
-                                        <span class="font-semibold text-slate-400 capitalize">{{ $act['action'] }}</span>
-                                        <span class="w-1 h-1 rounded-full bg-slate-300"></span>
-                                        <span class="font-bold {{ $act['badge_class'] }} px-1.5 py-0.2 rounded">
-                                            {{ $act['time_ago'] }}
-                                        </span>
+                                <div class="min-w-0">
+                                    <h5 class="text-xs font-bold text-[#1A2420] truncate">{{ $act['user_name'] }}</h5>
+                                    <div class="flex items-center gap-1.5 text-[11px] text-[#64736B] mt-0.5">
+                                        <span class="capitalize">{{ $act['action'] }}</span>
+                                        <span>&middot;</span>
+                                        <span>{{ $act['time_ago'] }}</span>
                                     </div>
                                 </div>
                             </div>
-                            <div class="text-right">
-                                <span class="text-xs font-bold text-slate-700 block truncate max-w-[110px]">{{ $act['package_title'] }}</span>
-                                <span class="text-[10px] text-slate-400 font-medium">#ID-{{ $act['id'] }}</span>
+                            <div class="text-right shrink-0">
+                                <span class="text-xs font-semibold text-[#1B4D3E] block truncate max-w-[120px]">{{ $act['package_title'] }}</span>
+                                <span class="font-mono-code text-[10px] text-[#7A8A82]">#{{ $act['id'] }}</span>
                             </div>
                         </div>
                     @empty
-                        <div class="text-center py-4 text-xs text-slate-400 font-medium">
-                            Belum ada log aktivitas.
+                        <div class="text-center py-6 text-xs text-[#64736B]">
+                            Belum ada log aktivitas siswa.
                         </div>
                     @endforelse
                 </div>

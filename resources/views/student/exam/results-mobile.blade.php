@@ -3,7 +3,7 @@
 @section('content')
 <div class="space-y-6">
     {{-- Main Score & Performance Header --}}
-    <div class="bg-gradient-to-br from-indigo-700 to-indigo-900 rounded-2xl p-6 text-white shadow-md text-center relative overflow-hidden space-y-6">
+    <div class="bg-gradient-to-br from-[#1B4D3E] to-[#133429] rounded-2xl p-6 text-white shadow-md text-center relative overflow-hidden space-y-6">
         <div class="absolute right-0 top-0 opacity-5 translate-y-3 translate-x-3 pointer-events-none">
             <svg class="w-32 h-32" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -11,11 +11,11 @@
         </div>
         
         <div class="relative z-10 space-y-1.5 w-full">
-            <span class="px-2.5 py-0.5 bg-white/10 border border-white/10 rounded text-[9px] font-bold text-indigo-200 uppercase tracking-widest">
+            <span class="px-2.5 py-0.5 bg-white/10 border border-white/10 rounded text-[9px] font-bold text-[#C8DBD2] uppercase tracking-widest">
                 {{ str_replace('_', ' ', $package->type) }}
             </span>
             <h2 class="text-sm font-extrabold text-white mt-1">{{ $session->title }}</h2>
-            <p class="text-[11px] text-indigo-200">{{ $package->title }}</p>
+            <p class="text-[11px] text-[#C8DBD2]">{{ $package->title }}</p>
         </div>
 
         {{-- Centered Larger Ring --}}
@@ -30,7 +30,7 @@
                 </svg>
                 <div class="absolute inset-0 flex flex-col items-center justify-center">
                     <span class="text-2xl font-black text-white leading-none">{{ $stats['accuracy'] }}%</span>
-                    <span class="text-[9px] font-bold text-indigo-200 uppercase mt-1">Akurasi</span>
+                    <span class="text-[9px] font-bold text-[#C8DBD2] uppercase mt-1">Akurasi</span>
                 </div>
             </div>
         </div>
@@ -39,11 +39,11 @@
         <div class="grid grid-cols-2 gap-4 border-t border-white/10 pt-5 relative z-10">
             <div class="text-center space-y-0.5 border-r border-white/10">
                 <span class="text-xl font-black text-white leading-none block">{{ $totalScore }}</span>
-                <span class="text-[9px] font-bold text-indigo-200 uppercase tracking-wider block mt-1">Total Skor</span>
+                <span class="text-[9px] font-bold text-[#C8DBD2] uppercase tracking-wider block mt-1">Total Skor</span>
             </div>
             <div class="text-center space-y-0.5 flex flex-col items-center justify-center">
                 <span class="text-sm font-extrabold text-white leading-none block">{{ $duration }}m</span>
-                <span class="text-[9px] font-bold text-indigo-200 uppercase tracking-wider block mt-1">Durasi</span>
+                <span class="text-[9px] font-bold text-[#C8DBD2] uppercase tracking-wider block mt-1">Durasi</span>
             </div>
         </div>
     </div>
@@ -75,10 +75,10 @@
             <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-2">
                 <div class="flex justify-between items-center gap-4">
                     <h4 class="text-xs font-bold text-slate-700 truncate leading-snug">{{ $sub['title'] }}</h4>
-                    <span class="text-xs font-black text-indigo-650 shrink-0">{{ $sub['score'] }}%</span>
+                    <span class="text-xs font-black text-[#1B4D3E] shrink-0">{{ $sub['score'] }}%</span>
                 </div>
                 <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div class="h-full bg-indigo-600 rounded-full" style="width: {{ $sub['score'] }}%"></div>
+                    <div class="h-full bg-[#1B4D3E] rounded-full" style="width: {{ $sub['score'] }}%"></div>
                 </div>
                 <div class="flex justify-between items-center text-[9px] font-bold text-slate-400 uppercase tracking-wider pt-0.5">
                     <span>Benar: {{ $sub['correct'] }} / {{ $sub['total'] }} Soal</span>
@@ -99,15 +99,15 @@
     {{-- Recommendations & Actions --}}
     <div class="bg-slate-900 rounded-2xl p-5 text-white space-y-4 border border-slate-800 shadow-md">
         <div class="space-y-1">
-            <span class="text-indigo-400 text-[9px] font-bold uppercase tracking-wider">Saran Pemantapan</span>
+            <span class="text-[#DFCEBA] text-[9px] font-bold uppercase tracking-wider">Saran Pemantapan</span>
             <p class="text-xs font-medium leading-relaxed text-slate-350">
                 Berdasarkan evaluasi, review kembali materi di subtest:
-                <span class="text-indigo-200 font-bold block mt-0.5 text-xs">"{{ $breakdown->sortBy('score')->first()['title'] ?? '-' }}"</span>
+                <span class="text-[#C8DBD2] font-bold block mt-0.5 text-xs">"{{ $breakdown->sortBy('score')->first()['title'] ?? '-' }}"</span>
             </p>
         </div>
 
         <div class="space-y-2 pt-2 border-t border-slate-800 text-center">
-            <a href="{{ route('dashboard') }}" class="block w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-all shadow-sm">
+            <a href="{{ route('dashboard') }}" class="block w-full py-2.5 bg-[#1B4D3E] hover:bg-[#143B2F] text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-all shadow-sm">
                 Dashboard
             </a>
             @if($package->show_explanation)
@@ -141,11 +141,11 @@
                         data: scores,
                         fill: true,
                         backgroundColor: isRadar ? 'rgba(99, 102, 241, 0.08)' : 'rgba(99, 102, 241, 0.8)',
-                        borderColor: '#6366f1',
-                        pointBackgroundColor: '#6366f1',
+                        borderColor: '#1B4D3E',
+                        pointBackgroundColor: '#1B4D3E',
                         pointBorderColor: '#fff',
                         pointHoverBackgroundColor: '#fff',
-                        pointHoverBorderColor: '#6366f1',
+                        pointHoverBorderColor: '#1B4D3E',
                         borderWidth: isRadar ? 2 : 1,
                         borderRadius: isRadar ? 0 : 6,
                         tension: 0.4

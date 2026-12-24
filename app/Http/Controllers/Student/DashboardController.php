@@ -17,9 +17,9 @@ class DashboardController extends Controller
         $now = now();
         $user = Auth::user();
         
-        // Fetch student targets
+        // Fetch student targets (hidden for now)
         $targets = $user->targets()->with('campusProdi')->get();
-        $mustSelectTargets = $targets->isEmpty();
+        $mustSelectTargets = false; // $targets->isEmpty();
         
         // Fetch active sessions
         $sessions = ExamSession::with('examPackage')

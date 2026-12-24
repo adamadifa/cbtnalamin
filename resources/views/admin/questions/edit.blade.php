@@ -7,7 +7,7 @@
         {{-- Top Action / Navigation --}}
         <div class="mb-6 flex items-center justify-between">
             <a href="{{ route('admin.questions.index', ['subject_id' => $question->subject_id]) }}"
-                class="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-indigo-600 transition-colors group">
+                class="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-[#1B4D3E] transition-colors group">
                 <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor"
                     viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
@@ -27,7 +27,7 @@
                     :class="touched.content && !hasContent ? 'ring-2 ring-red-500/20 border-red-500' : ''">
                     <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/40">
                         <div class="flex items-center gap-3.5">
-                            <div class="w-9 h-9 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center">
+                            <div class="w-9 h-9 bg-[#EDF2EE] text-[#1B4D3E] rounded-xl flex items-center justify-center">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
@@ -43,7 +43,7 @@
                     </div>
                     <div class="p-6">
                         <div
-                            class="rounded-xl border border-slate-200 overflow-hidden bg-white focus-within:ring-2 focus-within:ring-indigo-100 focus-within:border-indigo-500 transition-all duration-200">
+                            class="rounded-xl border border-slate-200 overflow-hidden bg-white focus-within:ring-2 focus-within:ring-[#1B4D3E]/15 focus-within:border-[#1B4D3E] transition-all duration-200">
                             <textarea name="content" id="editor-main"
                                 class="hidden">{{ old('content', $question->content) }}</textarea>
                         </div>
@@ -61,7 +61,7 @@
                     <div class="flex items-center justify-between p-5 border-b border-slate-100 bg-slate-50/40"
                         x-show="type === 'pilihan_ganda' || type === 'pilihan_ganda_kompleks' || type === 'benar_salah'">
                         <div class="flex items-center gap-3.5">
-                            <div class="w-9 h-9 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600">
+                            <div class="w-9 h-9 bg-[#EDF2EE] rounded-xl flex items-center justify-center text-[#1B4D3E]">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M4 6h16M4 12h16m-7 6h7"></path>
@@ -75,7 +75,7 @@
                             </div>
                         </div>
                         <button type="button" @click="addOption()"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 text-xs font-semibold rounded-lg transition-colors group">
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#EDF2EE] hover:bg-[#DCE7DF] text-[#1B4D3E] text-xs font-semibold rounded-lg transition-colors group">
                             <svg class="w-4 h-4 group-hover:rotate-90 transition-transform duration-300" fill="none"
                                 stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4">
@@ -88,7 +88,7 @@
                     <div class="flex items-center justify-between p-5 border-b border-slate-100 bg-slate-50/40"
                         x-show="type === 'menjodohkan'">
                         <div class="flex items-center gap-3.5">
-                            <div class="w-9 h-9 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600">
+                            <div class="w-9 h-9 bg-[#EDF2EE] rounded-xl flex items-center justify-center text-[#1B4D3E]">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
@@ -108,7 +108,7 @@
                             <div class="space-y-4">
                                 <template x-for="(option, index) in options" :key="option.id">
                                     <div class="flex flex-col gap-2">
-                                        <div class="flex gap-4 p-4 rounded-xl border border-slate-200/70 bg-white group relative hover:border-indigo-200 hover:shadow-sm transition-all duration-300"
+                                        <div class="flex gap-4 p-4 rounded-xl border border-slate-200/70 bg-white group relative hover:border-[#1B4D3E]/40 hover:shadow-sm transition-all duration-300"
                                             :class="touched.options && !option.hasContent ? 'ring-2 ring-red-500/20 border-red-500 bg-white' : ''">
 
                                             {{-- Selector (Radio / Checkbox) --}}
@@ -117,7 +117,7 @@
                                                     <input :type="(type === 'pilihan_ganda') ? 'radio' : 'checkbox'"
                                                         name="correct_answer_proxy" :checked="option.is_correct"
                                                         @change="setCorrect(index)"
-                                                        class="w-5 h-5 text-indigo-600 border-slate-300 focus:ring-offset-0 focus:ring-2 focus:ring-indigo-100 transition-all cursor-pointer"
+                                                        class="w-5 h-5 text-[#1B4D3E] border-slate-300 focus:ring-offset-0 focus:ring-2 focus:ring-[#1B4D3E]/15 transition-all cursor-pointer"
                                                         :class="(type === 'pilihan_ganda') ? 'rounded-full' : 'rounded'">
                                                     <input type="hidden" :name="`options[${option.label}][is_correct]`"
                                                         :value="option.is_correct ? 1 : 0">
@@ -128,15 +128,15 @@
                                             <div class="flex-shrink-0 pt-0.5">
                                                 <div class="w-8 h-8 flex items-center justify-center rounded-lg text-sm font-bold shadow-sm border transition-colors duration-200"
                                                     :class="option.is_correct 
-                                                        ? 'bg-indigo-600 text-white border-indigo-600' 
-                                                        : 'bg-slate-50 text-slate-600 border-slate-200 group-hover:bg-indigo-50 group-hover:text-indigo-600 group-hover:border-indigo-100'"
+                                                        ? 'bg-[#1B4D3E] text-white border-[#1B4D3E]' 
+                                                        : 'bg-slate-50 text-slate-600 border-slate-200 group-hover:bg-[#EDF2EE] group-hover:text-[#1B4D3E] group-hover:border-[#D7E2DA]'"
                                                     x-text="option.label"></div>
                                             </div>
 
                                             {{-- Summernote Editor Wrapper --}}
                                             <div class="flex-grow max-w-[calc(100%-110px)]">
                                                 <div
-                                                    class="rounded-lg border border-slate-200 focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-50 overflow-hidden transition-all bg-white">
+                                                    class="rounded-lg border border-slate-200 focus-within:border-[#1B4D3E] focus-within:ring-2 focus-within:ring-[#1B4D3E]/15 overflow-hidden transition-all bg-white">
                                                     <textarea :id="`editor-opt-${option.id}`"
                                                         :name="`options[${option.label}][content]`"
                                                         x-init="initSummernoteOption($el, index)" class="hidden"
@@ -171,7 +171,7 @@
                                         class="p-5 rounded-xl border border-slate-200 bg-slate-50/20 space-y-4 relative group hover:border-slate-300 hover:bg-white transition-all duration-300">
                                         <div class="flex items-center justify-between">
                                             <div class="flex items-center gap-2">
-                                                <div class="w-6 h-6 flex items-center justify-center bg-indigo-50 border border-indigo-100 rounded-lg text-xs font-bold text-indigo-600"
+                                                <div class="w-6 h-6 flex items-center justify-center bg-[#EDF2EE] border border-[#D7E2DA] rounded-lg text-xs font-bold text-[#1B4D3E]"
                                                     x-text="index + 1"></div>
                                                 <span class="text-xs font-semibold text-slate-600">Pasangan Ke-<span
                                                         x-text="index + 1"></span></span>
@@ -191,7 +191,7 @@
                                                     class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Item
                                                     Kiri (Premis)</label>
                                                 <div
-                                                    class="rounded-lg border border-slate-200 overflow-hidden focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-50 transition-all bg-white">
+                                                    class="rounded-lg border border-slate-200 overflow-hidden focus-within:border-[#1B4D3E] focus-within:ring-2 focus-within:ring-[#1B4D3E]/15 transition-all bg-white">
                                                     <textarea :name="`match_options[${index}][left]`"
                                                         x-init="initSummernoteMatch($el, index, 'left')" class="hidden"
                                                         x-text="pair.left"></textarea>
@@ -202,7 +202,7 @@
                                                     class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Item
                                                     Kanan (Kunci)</label>
                                                 <div
-                                                    class="rounded-lg border border-slate-200 overflow-hidden focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-50 transition-all bg-white">
+                                                    class="rounded-lg border border-slate-200 overflow-hidden focus-within:border-[#1B4D3E] focus-within:ring-2 focus-within:ring-[#1B4D3E]/15 transition-all bg-white">
                                                     <textarea :name="`match_options[${index}][right]`"
                                                         x-init="initSummernoteMatch($el, index, 'right')" class="hidden"
                                                         x-text="pair.right"></textarea>
@@ -212,7 +212,7 @@
                                     </div>
                                 </template>
                                 <button type="button" @click="addMatchPair()"
-                                    class="w-full py-3.5 border border-dashed border-slate-300 rounded-xl text-slate-500 text-xs font-semibold hover:border-indigo-400 hover:text-indigo-600 hover:bg-indigo-50/20 transition-all flex items-center justify-center gap-2 group">
+                                    class="w-full py-3.5 border border-dashed border-slate-300 rounded-xl text-slate-500 text-xs font-semibold hover:border-[#1B4D3E] hover:text-[#1B4D3E] hover:bg-[#EDF2EE]/40 transition-all flex items-center justify-center gap-2 group">
                                     <svg class="w-4 h-4 group-hover:rotate-90 transition-transform duration-300" fill="none"
                                         stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
@@ -242,7 +242,7 @@
                     class="bg-white rounded-2xl border border-slate-200/70 shadow-sm overflow-hidden transition-all duration-300">
                     <div class="flex items-center justify-between p-5 border-b border-slate-100 bg-slate-50/40">
                         <div class="flex items-center gap-3.5">
-                            <div class="w-9 h-9 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600">
+                            <div class="w-9 h-9 bg-[#EDF2EE] rounded-xl flex items-center justify-center text-[#1B4D3E]">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M9 12l2 2 4-4"></path>
@@ -254,7 +254,7 @@
                             </div>
                         </div>
                         <button type="button" @click="addIsianAnswer()"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 text-xs font-semibold rounded-lg transition-colors group">
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#EDF2EE] hover:bg-[#DCE7DF] text-[#1B4D3E] text-xs font-semibold rounded-lg transition-colors group">
                             <svg class="w-4 h-4 group-hover:rotate-90 transition-transform duration-300" fill="none"
                                 stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
@@ -265,13 +265,18 @@
 
                     <div class="p-6 space-y-4">
                         <template x-for="(ans, index) in isianAnswers" :key="ans.id">
-                            <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 flex items-center justify-center rounded-lg text-xs font-bold bg-indigo-50 border border-indigo-100 text-indigo-600 shrink-0" x-text="index + 1"></div>
-                                <input type="text" name="isian_answers[]" x-model="ans.content" required
-                                    class="flex-grow border-slate-200 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-indigo-100 focus:border-indigo-500 py-2.5 transition-all bg-slate-50/30"
-                                    placeholder="Ketik alternatif kunci jawaban...">
+                            <div class="field-group flex items-center gap-3">
+                                <div class="w-8 h-[36px] flex items-center justify-center rounded-lg text-xs font-bold bg-[#EDF2EE] border border-[#D7E2DA] text-[#1B4D3E] shrink-0" x-text="index + 1"></div>
+                                <div class="relative flex-grow">
+                                    <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                        <i class="ti ti-pencil text-sm"></i>
+                                    </div>
+                                    <input type="text" name="isian_answers[]" x-model="ans.content" required
+                                        class="w-full h-[36px] pl-8 pr-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]/20 focus:border-[#1B4D3E] transition"
+                                        placeholder="Ketik alternatif kunci jawaban...">
+                                </div>
                                 <button type="button" @click="removeIsianAnswer(index)" x-show="isianAnswers.length > 1"
-                                    class="p-2.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-xl transition-all">
+                                    class="w-[36px] h-[36px] flex items-center justify-center text-slate-400 hover:text-rose-500 hover:bg-rose-50 border border-slate-200 rounded-lg transition-all shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                                     </svg>
@@ -299,7 +304,7 @@
                     </div>
                     <div class="p-6">
                         <div
-                            class="rounded-xl border border-slate-200 overflow-hidden bg-white focus-within:ring-2 focus-within:ring-indigo-100 focus-within:border-indigo-500 transition-all duration-200">
+                            class="rounded-xl border border-slate-200 overflow-hidden bg-white focus-within:ring-2 focus-within:ring-[#1B4D3E]/15 focus-within:border-[#1B4D3E] transition-all duration-200">
                             <textarea name="explanation" id="editor-explanation"
                                 class="hidden">{{ old('explanation', $question->explanation) }}</textarea>
                         </div>
@@ -315,36 +320,45 @@
                     </div>
                     <div class="p-5 space-y-5">
                         {{-- Subject --}}
-                        <div class="space-y-1.5" x-data="{ localTouched: false }">
-                            <label class="text-xs font-semibold text-slate-600">Mata Pelajaran <span
-                                    class="text-red-500">*</span></label>
-                            <select name="subject_id" x-model="subject_id"
-                                @blur="localTouched = true; touched.subject_id = true" required
-                                class="w-full border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-indigo-100 focus:border-indigo-500 py-2.5 transition-all bg-slate-50/30 cursor-pointer"
-                                :style="(localTouched || touched.subject_id) && !subject_id ? 'border-color: #ef4444 !important; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.1) !important;' : (subject_id ? 'border-color: #10b981 !important;' : '')">
-                                <option value="">Pilih Mapel...</option>
-                                @foreach($subjects as $subject)
-                                    <option value="{{ $subject->id }}" @selected($question->subject_id == $subject->id)>
-                                        {{ $subject->name }}</option>
-                                @endforeach
-                            </select>
+                        <div class="field-group" x-data="{ localTouched: false }">
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Mata Pelajaran <span class="text-rose-500">*</span></label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                    <i class="ti ti-book-2 text-sm"></i>
+                                </div>
+                                <select name="subject_id" x-model="subject_id"
+                                    @blur="localTouched = true; touched.subject_id = true" required
+                                    class="w-full h-[36px] pl-8 pr-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]/20 focus:border-[#1B4D3E] transition cursor-pointer"
+                                    :class="(localTouched || touched.subject_id) && !subject_id ? 'border-rose-500 ring-2 ring-rose-500/20' : ''">
+                                    <option value="">Pilih Mapel...</option>
+                                    @foreach($subjects as $subject)
+                                        <option value="{{ $subject->id }}" @selected($question->subject_id == $subject->id)>
+                                            {{ $subject->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
                             <template x-if="(localTouched || touched.subject_id) && !subject_id">
-                                <p class="text-[11px] font-semibold text-red-600 ml-1">Mata pelajaran wajib dipilih</p>
+                                <p class="field-error-msg text-[11px] font-semibold text-rose-500 mt-1 mb-0">Mata pelajaran wajib dipilih</p>
                             </template>
                         </div>
 
                         {{-- Type --}}
-                        <div class="space-y-1.5">
-                            <label class="text-xs font-semibold text-slate-600">Tipe Evaluasi</label>
-                            <select name="type" x-model="type" required
-                                class="w-full border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-indigo-100 focus:border-indigo-500 py-2.5 transition-all bg-slate-50/30 cursor-pointer">
-                                <option value="pilihan_ganda">Pilihan Ganda</option>
-                                <option value="pilihan_ganda_kompleks">Pilihan Ganda Kompleks</option>
-                                <option value="benar_salah">Benar / Salah</option>
-                                <option value="menjodohkan">Menjodohkan</option>
-                                <option value="isian_singkat">Isian Singkat</option>
-                                <option value="essai">Essai (Grading Manual)</option>
-                            </select>
+                        <div class="field-group">
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Tipe Evaluasi</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 z-10">
+                                    <i class="ti ti-category text-sm"></i>
+                                </div>
+                                <select name="type" x-model="type" required
+                                    class="w-full h-[36px] pl-8 pr-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1B4D3E]/20 focus:border-[#1B4D3E] transition cursor-pointer">
+                                    <option value="pilihan_ganda">Pilihan Ganda</option>
+                                    <option value="pilihan_ganda_kompleks">Pilihan Ganda Kompleks</option>
+                                    <option value="benar_salah">Benar / Salah</option>
+                                    <option value="menjodohkan">Menjodohkan</option>
+                                    <option value="isian_singkat">Isian Singkat</option>
+                                    <option value="essai">Essai (Grading Manual)</option>
+                                </select>
+                            </div>
                         </div>
 
                         {{-- Difficulty --}}
@@ -372,7 +386,7 @@
                             <div class="space-y-1.5">
                                 <label class="text-xs font-semibold text-slate-600">Poin Benar</label>
                                 <input type="number" name="points" step="0.5" x-model="points"
-                                    class="w-full border-slate-200 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-indigo-100 focus:border-indigo-500 py-2.5 bg-slate-50/30 text-center">
+                                    class="w-full border-slate-200 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-[#1B4D3E]/15 focus:border-[#1B4D3E] py-2.5 bg-slate-50/30 text-center">
                             </div>
                             <div class="space-y-1.5">
                                 <label class="text-xs font-semibold text-slate-600">Poin Salah</label>
@@ -384,7 +398,7 @@
                         {{-- Actions --}}
                         <div class="pt-4 border-t border-slate-100 space-y-2">
                             <button type="submit"
-                                class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider shadow-sm hover:shadow transition-all flex items-center justify-center gap-2">
+                                class="w-full py-3 bg-[#1B4D3E] hover:bg-[#143B2F] text-white rounded-xl text-xs font-bold uppercase tracking-wider shadow-sm hover:shadow transition-all flex items-center justify-center gap-2">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24 animate-pulse">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
                                         d="M5 13l4 4L19 7"></path>
@@ -651,14 +665,14 @@
 
         .note-btn:hover {
             background: #f1f5f9 !important;
-            color: #4f46e5 !important;
+            color: #1B4D3E !important;
             border-color: #cbd5e1 !important;
         }
 
         .note-btn.active {
-            background: #e0e7ff !important;
-            color: #4f46e5 !important;
-            border-color: #c7d2fe !important;
+            background: #EDF2EE !important;
+            color: #1B4D3E !important;
+            border-color: #D7E2DA !important;
         }
 
         .note-editable {

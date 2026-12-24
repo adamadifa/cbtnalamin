@@ -10,7 +10,7 @@
             {{-- Normal Countdown State --}}
             <template x-if="transitionSeconds > 0">
                 <div class="space-y-4 max-w-xs mx-auto">
-                    <div class="w-16 h-16 bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-full flex items-center justify-center mx-auto animate-pulse">
+                    <div class="w-16 h-16 bg-[#1B4D3E]/10 text-[#C9B07E] border border-[#C9B07E]/30 rounded-full flex items-center justify-center mx-auto animate-pulse">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
@@ -39,12 +39,12 @@
                         Harap tetap di halaman ini dan <strong>lapor ke Pengawas</strong> jika WiFi/data terputus.
                     </div>
                     <button type="button" @click="moveToNextSubtest()" :disabled="isSyncing"
-                        class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 disabled:bg-blue-800 text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-1.5 mt-2">
+                        class="w-full py-2.5 bg-[#1B4D3E] hover:bg-[#143B2F] disabled:bg-[#133429] text-white rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-1.5 mt-2">
                         <svg x-show="isSyncing" class="w-3.5 h-3.5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                         </svg>
-                        <span x-text="isSyncing ? 'Menyinkronkan...' : '🔄 Coba Sinkronkan & Lanjut'"></span>
+                        <span x-text="isSyncing ? 'Menyinkronkan...' : 'Coba Sinkronkan & Lanjut'"></span>
                     </button>
                 </div>
             </template>
@@ -70,21 +70,21 @@
         </div>
 
         {{-- Top Bar Timer & Subtest Info --}}
-        <div class="bg-slate-900 rounded-2xl p-4 text-white shadow-md flex items-center justify-between gap-4">
+        <div class="bg-[#1B4D3E] border border-[#143B2F] rounded-2xl p-4 text-white shadow-md flex items-center justify-between gap-4">
             <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
-                    <span class="text-[8px] font-black text-indigo-400 uppercase tracking-wider">Subtest</span>
+                    <span class="text-[8px] font-black text-[#DFCEBA] uppercase tracking-wider">Subtest</span>
                     {{-- Status Indicator Pill --}}
                     <span class="inline-flex items-center gap-1 px-1.5 py-0.2 text-[8px] font-bold rounded"
                         :class="{
                             'bg-emerald-500/20 text-emerald-300': syncStatus === 'saved',
-                            'bg-blue-500/20 text-blue-300': syncStatus === 'saving',
+                            'bg-[#1B4D3E]/20 text-[#DFCEBA]': syncStatus === 'saving',
                             'bg-amber-500/20 text-amber-300 animate-pulse': syncStatus === 'offline'
                         }">
                         <span class="w-1.5 h-1.5 rounded-full"
                             :class="{
                                 'bg-emerald-400': syncStatus === 'saved',
-                                'bg-blue-400 animate-ping': syncStatus === 'saving',
+                                'bg-[#C9B07E] animate-ping': syncStatus === 'saving',
                                 'bg-amber-400': syncStatus === 'offline'
                             }"></span>
                         <span x-text="syncStatus === 'saved' ? 'Tersimpan' : (syncStatus === 'saving' ? 'Menyimpan...' : 'Offline (' + pendingSyncCount + ')')"></span>
@@ -95,7 +95,7 @@
             </div>
 
             <div class="px-3.5 py-1.5 bg-white/10 rounded-xl flex items-center gap-2 border border-white/5">
-                <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 text-[#DFCEBA] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
                         d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
@@ -110,7 +110,7 @@
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
                 <div class="flex items-center justify-between gap-3">
                     <span
-                        class="px-2 py-0.5 bg-indigo-50 border border-indigo-150 rounded text-[9px] font-extrabold text-indigo-600 uppercase tracking-wider">
+                        class="px-2 py-0.5 bg-[#EDF2EE] border border-[#D7E2DA] rounded text-[9px] font-extrabold text-[#1B4D3E] uppercase tracking-wider">
                         Siswa Portal
                     </span>
                     <span class="text-[10px] font-bold text-slate-400 uppercase">Soal #<span
@@ -135,11 +135,11 @@
                         <template x-for="(option, index) in currentQuestion.options" :key="option.id">
                             <label
                                 class="relative flex items-center p-4 rounded-xl border border-slate-200 cursor-pointer transition-all active:bg-slate-50 group bg-white shadow-xs"
-                                :class="selectedOptionId == option.id ? 'border-indigo-600 ring-2 ring-indigo-50 bg-indigo-50/10' : 'bg-white'">
+                                :class="selectedOptionId == option.id ? 'border-[#1B4D3E] ring-2 ring-[#1B4D3E]/15 bg-[#EDF2EE]/30' : 'bg-white'">
                                 <input type="radio" :name="'question_' + currentQuestion.id" :value="option.id"
                                     x-model="selectedOptionId" @change="saveAnswer()" class="hidden">
                                 <div class="w-7 h-7 rounded-lg flex items-center justify-center mr-3 shrink-0 transition-all text-xs font-extrabold"
-                                    :class="selectedOptionId == option.id ? 'bg-indigo-600 text-white' : 'bg-slate-50 text-slate-450'">
+                                    :class="selectedOptionId == option.id ? 'bg-[#1B4D3E] text-white' : 'bg-slate-50 text-slate-450'">
                                     <span x-text="getOptionLabel(index)">A</span>
                                 </div>
                                 <div class="flex-1 text-xs font-semibold text-slate-700 leading-relaxed"
@@ -153,7 +153,7 @@
                 <template x-if="currentQuestion && currentQuestion.type === 'pilihan_ganda_kompleks'">
                     <div class="space-y-3">
                         <p
-                            class="text-[9px] font-bold text-indigo-600 uppercase tracking-widest pl-1 flex items-center gap-1.5">
+                            class="text-[9px] font-bold text-[#1B4D3E] uppercase tracking-widest pl-1 flex items-center gap-1.5">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 12l2 2 4-4">
                                 </path>
@@ -163,9 +163,9 @@
                         <template x-for="(option, index) in currentQuestion.options" :key="option.id">
                             <label
                                 class="relative flex items-center p-4 rounded-xl border border-slate-200 cursor-pointer transition-all active:bg-slate-50 bg-white shadow-xs"
-                                :class="selectedOptionIds.map(Number).includes(option.id) ? 'border-indigo-600 ring-2 ring-indigo-50 bg-indigo-50/10' : 'bg-white'">
+                                :class="selectedOptionIds.map(Number).includes(option.id) ? 'border-[#1B4D3E] ring-2 ring-[#1B4D3E]/15 bg-[#EDF2EE]/30' : 'bg-white'">
                                 <input type="checkbox" :value="option.id" x-model="selectedOptionIds" @change="saveAnswer()"
-                                    class="w-4.5 h-4.5 text-indigo-600 border-slate-300 rounded focus:ring-indigo-100 mr-3 transition-all">
+                                    class="w-4.5 h-4.5 text-[#1B4D3E] border-slate-300 rounded focus:ring-[#1B4D3E]/15 mr-3 transition-all">
                                 <div class="flex-1 text-xs font-semibold text-slate-700 leading-relaxed"
                                     x-html="option.content"></div>
                             </label>
@@ -176,13 +176,13 @@
                 {{-- Matching (Drag & Drop) --}}
                 <template x-if="currentQuestion && currentQuestion.type === 'menjodohkan'">
                     <div class="space-y-4">
-                        <div class="p-3.5 bg-indigo-50/50 border border-indigo-100/50 rounded-xl flex items-start gap-2.5">
-                            <svg class="w-4.5 h-4.5 text-indigo-600 shrink-0 mt-0.5" fill="none" stroke="currentColor"
+                        <div class="p-3.5 bg-[#EDF2EE]/60 border border-[#D7E2DA] rounded-xl flex items-start gap-2.5">
+                            <svg class="w-4.5 h-4.5 text-[#1B4D3E] shrink-0 mt-0.5" fill="none" stroke="currentColor"
                                 viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4 4"></path>
                             </svg>
-                            <p class="text-[10px] font-semibold text-indigo-850 leading-normal">
+                            <p class="text-[10px] font-semibold text-[#143B2F] leading-normal">
                                 Tarik pilihan jawaban (bawah) ke area bergaris putus-putus (kiri/kanan pertanyaan).
                             </p>
                         </div>
@@ -205,7 +205,7 @@
                                     <div class="flex-1 min-h-[44px] p-1.5 rounded-lg bg-slate-50 border-2 border-dashed border-slate-200 matching-drop-target transition-all duration-200 flex items-center justify-center"
                                         :data-premise-id="option.id" x-init="initSortable($el)">
                                         <template x-if="matchingAnswers[option.id]">
-                                            <div class="w-full bg-indigo-600 text-white py-1.5 px-2.5 rounded-md text-[10px] font-bold uppercase text-center shadow-xs cursor-move flex items-center justify-between gap-1"
+                                            <div class="w-full bg-[#1B4D3E] text-white py-1.5 px-2.5 rounded-md text-[10px] font-bold uppercase text-center shadow-xs cursor-move flex items-center justify-between gap-1"
                                                 :data-match-id="matchingAnswers[option.id]">
                                                 <span x-html="getMatchContent(matchingAnswers[option.id])"
                                                     class="truncate"></span>
@@ -231,7 +231,7 @@
                             <div class="grid grid-cols-2 gap-2 matching-pool min-h-[50px]" x-init="initSortable($el)">
                                 <template x-for="match in shuffledMatches" :key="match.id">
                                     <div x-show="!isMatched(match.id)"
-                                        class="bg-white p-2 rounded-lg border border-slate-200 shadow-xs text-[10px] font-bold uppercase text-center cursor-move hover:border-indigo-500 transition-all flex items-center justify-center min-h-[36px]"
+                                        class="bg-white p-2 rounded-lg border border-slate-200 shadow-xs text-[10px] font-bold uppercase text-center cursor-move hover:border-[#1B4D3E] transition-all flex items-center justify-center min-h-[36px]"
                                         :data-match-id="match.id">
                                         <span x-html="match.content" class="truncate"></span>
                                     </div>
@@ -264,7 +264,7 @@
                                                         value="benar"
                                                         x-model="matchingAnswers[option.id]"
                                                         @change="saveAnswer()"
-                                                        class="w-4 h-4 text-indigo-600 border-slate-300 focus:ring-indigo-100 transition-all cursor-pointer">
+                                                        class="w-4 h-4 text-[#1B4D3E] border-slate-300 focus:ring-[#1B4D3E]/15 transition-all cursor-pointer">
                                                 </label>
                                             </td>
                                             <td class="px-2 py-3 text-center">
@@ -289,7 +289,7 @@
                 <template x-if="currentQuestion && currentQuestion.type === 'essai'">
                     <div class="space-y-3">
                         <div
-                            class="p-4 bg-white rounded-xl border border-slate-200 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-50 transition-all">
+                            class="p-4 bg-white rounded-xl border border-slate-200 focus-within:border-[#1B4D3E] focus-within:ring-2 focus-within:ring-[#1B4D3E]/15 transition-all">
                             <label class="text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-2 block">Jawaban
                                 Anda</label>
                             <textarea x-model="essayAnswer" @input.debounce.1000ms="saveAnswer()"
@@ -305,7 +305,7 @@
                 <template x-if="currentQuestion && currentQuestion.type === 'isian_singkat'">
                     <div class="space-y-3">
                         <div
-                            class="p-4 bg-white rounded-xl border border-slate-200 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-50 transition-all">
+                            class="p-4 bg-white rounded-xl border border-slate-200 focus-within:border-[#1B4D3E] focus-within:ring-2 focus-within:ring-[#1B4D3E]/15 transition-all">
                             <label class="text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-2 block">Jawaban Singkat Anda</label>
                             <input type="text" x-model="essayAnswer" @input.debounce.1000ms="saveAnswer()"
                                 class="w-full border-0 focus:ring-0 text-xs font-semibold text-slate-700 placeholder-slate-300 p-0"
@@ -333,7 +333,7 @@
                 </svg>
             </button>
             <button @click="showQuestionsDrawer = true"
-                class="px-4 py-2.5 bg-indigo-50 border border-indigo-150 text-indigo-650 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center shadow-xs">
+                class="px-4 py-2.5 bg-[#EDF2EE] border border-[#D7E2DA] text-[#1B4D3E] rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center shadow-xs">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16">
                     </path>
@@ -342,7 +342,7 @@
 
             <template x-if="currentIndex < allQuestions.length - 1">
                 <button @click="nextQuestion()"
-                    class="flex-1 py-2.5 bg-indigo-600 text-white text-xs font-bold uppercase tracking-wider rounded-lg active:bg-indigo-750 shadow-xs">
+                    class="flex-1 py-2.5 bg-[#1B4D3E] text-white text-xs font-bold uppercase tracking-wider rounded-lg active:bg-[#133429] shadow-xs">
                     Selanjutnya
                 </button>
             </template>
@@ -372,7 +372,7 @@
                 class="fixed bottom-0 inset-x-0 bg-white rounded-t-2xl border-t border-slate-200 max-h-[70vh] flex flex-col z-10 overflow-hidden transform transition-all duration-300">
                 <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
                     <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 text-[#1B4D3E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
                                 d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
@@ -453,7 +453,7 @@
                     </button>
                     <template x-if="pendingSyncCount > 0">
                         <button type="button" @click="syncOfflineAnswers()" :disabled="isSyncing"
-                            class="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-all shadow-sm flex items-center justify-center gap-1.5">
+                            class="flex-1 py-2.5 bg-[#1B4D3E] hover:bg-[#143B2F] disabled:bg-[#1B4D3E]/50 text-white rounded-lg text-xs font-bold uppercase tracking-wider transition-all shadow-sm flex items-center justify-center gap-1.5">
                             <svg x-show="isSyncing" class="w-3.5 h-3.5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
@@ -1046,7 +1046,7 @@
                             return 'bg-amber-500 text-white border-amber-600 shadow-sm ring-2 ring-amber-100';
                         }
                         if (isCurrent) {
-                            return 'bg-indigo-600 text-white border-indigo-600 shadow-sm ring-2 ring-indigo-50';
+                            return 'bg-[#1B4D3E] text-white border-[#1B4D3E] shadow-sm ring-2 ring-[#1B4D3E]/15';
                         }
                         if (isDoubtful) {
                             return 'bg-amber-400 text-white border-amber-500 shadow-xs font-bold';

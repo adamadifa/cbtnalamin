@@ -136,9 +136,9 @@ x-transition:enter="transition ease-out duration-300" x-transition:enter-start="
     {{-- Stats Row --}}
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8">
         <!-- Card 1: Total Peserta -->
-        <div class="bg-orange-500 p-5 rounded-2xl border border-orange-500 shadow-sm flex flex-col justify-between transition-all hover:shadow-md text-white">
+        <div class="bg-[#1B4D3E] p-5 rounded-2xl border border-[#1B4D3E] shadow-sm flex flex-col justify-between transition-all hover:shadow-md text-white">
             <div class="flex items-start justify-between">
-                <h3 class="text-xs font-bold text-orange-100">Total Peserta</h3>
+                <h3 class="text-xs font-bold text-[#DCE8E2]">Total Peserta</h3>
                 <div class="p-2 bg-white/20 text-white rounded-xl">
                     <i class="ti ti-users text-base"></i>
                 </div>
@@ -169,9 +169,9 @@ x-transition:enter="transition ease-out duration-300" x-transition:enter-start="
         </div>
 
         <!-- Card 4: Rata-rata Skor -->
-        <div class="bg-indigo-600 p-5 rounded-2xl border border-indigo-600 shadow-sm flex flex-col justify-between transition-all hover:shadow-md text-white">
+        <div class="bg-[#1B4D3E] p-5 rounded-2xl border border-[#1B4D3E] shadow-sm flex flex-col justify-between transition-all hover:shadow-md text-white">
             <div class="flex items-start justify-between">
-                <h3 class="text-xs font-bold text-indigo-50">Rata-rata Skor</h3>
+                <h3 class="text-xs font-bold text-[#F8F9F6]">Rata-rata Skor</h3>
                 <div class="p-2 bg-white/20 text-white rounded-xl">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
                 </div>
@@ -194,7 +194,7 @@ x-transition:enter="transition ease-out duration-300" x-transition:enter-start="
                 <input type="text" 
                        x-model="searchQuery" 
                        placeholder="Cari nama / email peserta..." 
-                       class="w-full pl-9 pr-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 placeholder-slate-400 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100 shadow-2xs transition-all">
+                       class="w-full pl-9 pr-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#1B4D3E] focus:ring-2 focus:ring-[#1B4D3E]/15 shadow-2xs transition-all">
                 <button type="button" 
                         x-show="searchQuery.length > 0" 
                         @click="searchQuery = ''" 
@@ -204,7 +204,7 @@ x-transition:enter="transition ease-out duration-300" x-transition:enter-start="
             </div>
 
             {{-- Filter by Status --}}
-            <select x-model="statusFilter" class="py-2 px-3 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100 shadow-2xs transition-all">
+            <select x-model="statusFilter" class="py-2 px-3 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#1B4D3E] focus:ring-2 focus:ring-[#1B4D3E]/15 shadow-2xs transition-all">
                 <option value="all">Semua Status</option>
                 <option value="in_progress">Sedang Mengerjakan</option>
                 <option value="completed">Selesai</option>
@@ -212,7 +212,7 @@ x-transition:enter="transition ease-out duration-300" x-transition:enter-start="
 
             @if($results->count() > 0)
                 <label class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-655 cursor-pointer select-none shadow-2xs hover:bg-slate-50 transition-all">
-                    <input type="checkbox" x-model="selectAll" @change="toggleAll()" class="rounded border-slate-300 text-orange-500 focus:ring-orange-500 w-4 h-4">
+                    <input type="checkbox" x-model="selectAll" @change="toggleAll()" class="rounded border-slate-300 text-[#1B4D3E] focus:ring-[#1B4D3E] w-4 h-4">
                     Pilih Semua
                 </label>
             @endif
@@ -223,9 +223,9 @@ x-transition:enter="transition ease-out duration-300" x-transition:enter-start="
     <div x-show="selectedIds.length > 0" 
          x-transition
          style="display: none;"
-         class="bg-orange-50/70 border border-orange-100 p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 shadow-sm">
-        <div class="flex items-center gap-2 text-xs font-bold text-orange-900">
-            <i class="ti ti-users-group text-base text-orange-600"></i>
+         class="bg-[#EDF2EE]/70 border border-[#D7E2DA] p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4 shadow-sm">
+        <div class="flex items-center gap-2 text-xs font-bold text-[#143B2F]">
+            <i class="ti ti-users-group text-base text-[#1B4D3E]"></i>
             <span x-text="selectedIds.length + ' siswa terpilih'"></span>
         </div>
         <div class="flex items-center gap-2">
@@ -245,13 +245,13 @@ x-transition:enter="transition ease-out duration-300" x-transition:enter-start="
                  class="bg-white border border-slate-150/80 rounded-2xl p-5 hover:shadow-md transition-all flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-6">
                 <!-- Checkbox Selection -->
                 <div class="flex items-center shrink-0">
-                    <input type="checkbox" :value="{{ $result->id }}" x-model="selectedIds" @change="updateSelectAll()" class="rounded border-slate-300 text-orange-500 focus:ring-orange-500 w-4 h-4">
+                    <input type="checkbox" :value="{{ $result->id }}" x-model="selectedIds" @change="updateSelectAll()" class="rounded border-slate-300 text-[#1B4D3E] focus:ring-[#1B4D3E] w-4 h-4">
                 </div>
                 
                 <!-- Left: Participant info & avatar -->
                 <div class="flex items-center gap-4 min-w-0 md:w-1/4">
-                    <div class="w-11 h-11 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center shrink-0">
-                        <span class="text-lg font-black text-orange-600">{{ substr($result->user->name, 0, 1) }}</span>
+                    <div class="w-11 h-11 rounded-2xl bg-[#EDF2EE] border border-[#D7E2DA] flex items-center justify-center shrink-0">
+                        <span class="text-lg font-black text-[#1B4D3E]">{{ substr($result->user->name, 0, 1) }}</span>
                     </div>
                     <div class="min-w-0">
                         <p class="text-base font-bold text-slate-800 truncate" title="{{ $result->user->name }}">{{ $result->user->name }}</p>
@@ -292,7 +292,7 @@ x-transition:enter="transition ease-out duration-300" x-transition:enter-start="
                         <div class="text-xs font-bold text-slate-655 flex items-center gap-1.5">
                             <i class="ti ti-clock text-sm text-slate-400"></i>
                             <span>{{ $result->started_at ? $result->started_at->format('H:i:s') : '-' }}</span>
-                            <span class="text-slate-350">→</span>
+                            <span class="text-slate-350">&rarr;</span>
                             <span>{{ $result->finished_at ? $result->finished_at->format('H:i:s') : '...' }}</span>
                         </div>
                         <span class="text-[10px] font-bold text-slate-400">
@@ -355,7 +355,7 @@ x-transition:enter="transition ease-out duration-300" x-transition:enter-start="
                 <!-- Right/Action button -->
                 <div class="flex items-center justify-end pt-4 md:pt-0 shrink-0 gap-2">
                     @if($result->status === 'completed')
-                        <a href="{{ route('admin.exam-sessions.student-results', [$examSession, $result]) }}" class="w-full md:w-auto px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-1.5">
+                        <a href="{{ route('admin.exam-sessions.student-results', [$examSession, $result]) }}" class="w-full md:w-auto px-4 py-2 bg-[#1B4D3E] hover:bg-[#143B2F] text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-1.5">
                             <i class="ti ti-eye text-sm"></i>
                             Lihat Hasil
                         </a>
@@ -416,17 +416,17 @@ x-transition:enter="transition ease-out duration-300" x-transition:enter-start="
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         @foreach($subtestStats as $subtest)
             <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-xs hover:shadow-md transition-all flex items-center gap-4 group">
-                <div class="p-3 bg-orange-50 text-orange-600 rounded-xl shrink-0 group-hover:bg-orange-500 group-hover:text-white transition-all">
+                <div class="p-3 bg-[#EDF2EE] text-[#1B4D3E] rounded-xl shrink-0 group-hover:bg-[#1B4D3E] group-hover:text-white transition-all">
                     <i class="ti ti-chart-bar text-xl"></i>
                 </div>
                 <div class="min-w-0 flex-1">
                     <h4 class="text-xs font-bold text-slate-800 leading-snug truncate" title="{{ $subtest['title'] }}">{{ $subtest['title'] }}</h4>
                     <div class="flex items-center justify-between gap-2 mt-1.5">
-                        <span class="text-[11px] font-bold text-orange-600">{{ $subtest['percentage'] }}% Benar</span>
+                        <span class="text-[11px] font-bold text-[#1B4D3E]">{{ $subtest['percentage'] }}% Benar</span>
                         <span class="text-[10px] font-semibold text-slate-400">{{ $subtest['avg_correct'] }}/{{ $subtest['total_questions'] }} Soal</span>
                     </div>
                     <div class="mt-2 w-full h-1 bg-slate-50 rounded-full overflow-hidden border border-slate-100/50">
-                        <div class="bg-orange-500 h-full rounded-full" style="width: {{ $subtest['percentage'] }}%"></div>
+                        <div class="bg-[#1B4D3E] h-full rounded-full" style="width: {{ $subtest['percentage'] }}%"></div>
                     </div>
                 </div>
             </div>
@@ -450,7 +450,7 @@ x-transition:enter="transition ease-out duration-300" x-transition:enter-start="
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
-                    <tr class="bg-orange-500 text-white select-none">
+                    <tr class="bg-[#1B4D3E] text-white select-none">
                         <th class="px-6 py-3.5 text-xs font-bold text-white w-20">Peringkat</th>
                         <th class="px-6 py-3.5 text-xs font-bold text-white">Peserta</th>
                         <th class="px-6 py-3.5 text-xs font-bold text-white">Sekolah</th>
@@ -459,7 +459,7 @@ x-transition:enter="transition ease-out duration-300" x-transition:enter-start="
                 </thead>
                 <tbody class="divide-y divide-slate-50">
                     @foreach($results->where('status', 'completed')->sortByDesc('total_score')->values()->take(10) as $index => $res)
-                        <tr class="hover:bg-orange-50/20 transition-all">
+                        <tr class="hover:bg-[#EDF2EE]/40 transition-all">
                             <td class="px-6 py-4">
                                 <div class="w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm
                                     @if($index === 0) bg-amber-400 text-white shadow-lg shadow-amber-200
@@ -479,7 +479,7 @@ x-transition:enter="transition ease-out duration-300" x-transition:enter-start="
                                 {{ $res->user->school ?? 'N/A' }}
                             </td>
                             <td class="px-6 py-4 text-right">
-                                <span class="text-sm font-black text-orange-600">{{ $res->total_score }}</span>
+                                <span class="text-sm font-black text-[#1B4D3E]">{{ $res->total_score }}</span>
                             </td>
                         </tr>
                     @endforeach
@@ -495,7 +495,7 @@ x-transition:enter="transition ease-out duration-300" x-transition:enter-start="
         <!-- Card Header -->
         <div class="bg-white border-b border-slate-100 px-6 py-4 flex items-center justify-between gap-4">
             <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center text-orange-600">
+                <div class="w-8 h-8 rounded-lg bg-[#EDF2EE] flex items-center justify-center text-[#1B4D3E]">
                     <i class="ti ti-table text-lg"></i>
                 </div>
                 <div>
@@ -508,12 +508,12 @@ x-transition:enter="transition ease-out duration-300" x-transition:enter-start="
         <!-- Sub-tabs navigation -->
         <div class="flex items-center gap-1.5 p-4 border-b border-slate-100 bg-slate-50/30">
             <button @click="matrixTab = 'table'"
-                :class="matrixTab === 'table' ? 'bg-orange-500 text-white shadow-xs' : 'text-slate-655 hover:bg-slate-100'"
+                :class="matrixTab === 'table' ? 'bg-[#1B4D3E] text-white shadow-xs' : 'text-slate-655 hover:bg-slate-100'"
                 class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all">
                 Tabel Matriks
             </button>
             <button @click="matrixTab = 'questions'"
-                :class="matrixTab === 'questions' ? 'bg-orange-500 text-white shadow-xs' : 'text-slate-655 hover:bg-slate-100'"
+                :class="matrixTab === 'questions' ? 'bg-[#1B4D3E] text-white shadow-xs' : 'text-slate-655 hover:bg-slate-100'"
                 class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all">
                 Daftar Soal
             </button>
@@ -615,11 +615,11 @@ x-transition:enter="transition ease-out duration-300" x-transition:enter-start="
             <div class="space-y-4">
                 @foreach($matrixSubtests as $subtest)
                     <div class="bg-white rounded-xl border border-slate-100 p-4">
-                        <h5 class="text-xs font-bold text-orange-600 mb-3">{{ $subtest['title'] }}</h5>
+                        <h5 class="text-xs font-bold text-[#1B4D3E] mb-3">{{ $subtest['title'] }}</h5>
                         <div class="divide-y divide-slate-100">
                             @foreach($subtest['questions'] as $index => $q)
                                 <div class="py-3.5 flex gap-3 text-xs leading-relaxed">
-                                    <span class="w-6 h-6 rounded bg-orange-50 text-orange-600 flex items-center justify-center text-[10px] font-bold shrink-0">{{ $index + 1 }}</span>
+                                    <span class="w-6 h-6 rounded bg-[#EDF2EE] text-[#1B4D3E] flex items-center justify-center text-[10px] font-bold shrink-0">{{ $index + 1 }}</span>
                                     <div class="flex-1 min-w-0">
                                         <div class="text-slate-700 font-semibold prose prose-sm max-w-none">{!! $q->content !!}</div>
                                     </div>
@@ -649,10 +649,10 @@ x-transition:enter="transition ease-out duration-300" x-transition:enter-start="
                             label: 'Jumlah Peserta',
                             data: {!! json_encode(array_values($distribution)) !!},
                             backgroundColor: 'rgba(249, 115, 22, 0.1)',
-                            borderColor: '#f97316',
+                            borderColor: '#1B4D3E',
                             borderWidth: 2,
                             borderRadius: 8,
-                            hoverBackgroundColor: '#f97316'
+                            hoverBackgroundColor: '#1B4D3E'
                         }]
                     },
                     options: {
